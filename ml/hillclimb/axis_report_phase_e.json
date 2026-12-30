@@ -1,0 +1,644 @@
+{
+ "mmfit": "not opened",
+ "audit": {
+  "applewatch-gym": {
+   "used": true,
+   "url": "https://www.kaggle.com/datasets/shakthisairam123/gym-workout-imu-dataset",
+   "sha256": "acf2fbf6d10f6dc7cfff7441116e90fb01d3294b81b9359f5ea3372f881341e8",
+   "licence": "MIT, set by the author who recorded it (Shakthi Sairam, 2025-01-18)",
+   "sensor": "Apple Watch SE, Core Motion device motion through the Sensor Logger app",
+   "placement": "left wrist for all exercises, crown towards the hand",
+   "native_rate_hz": 100,
+   "people": 1,
+   "people_note": "The page describes one recording person and the files name nobody, so all of it is one group."
+  },
+  "bigthree100": {
+   "used": false,
+   "why": "Terms of use and codebook allow non-commercial use only. Not CC BY 4.0.",
+   "private_use": "Since 2026-12-27 a private, non-commercial model trains on it (kinetix_ml/bigthree100.py, Phase G). No model that did may be sold or shipped to customers.",
+   "url": "https://digital-media-lab.uni-bremen.de/BigThree100/",
+   "archive": "https://digital-media-lab.uni-bremen.de/BigThree100/data/full-dataset.zip (26.6 GB)",
+   "licence": "The BigThree100 dataset is free to use for non-commercial research and private purposes. Commercial use is not permitted without prior written permission.",
+   "licence_in_archive": "The dataset is available for non-commercial use. [...] Commercial use requires prior written permission. (BigThree100-Codebook.md)",
+   "sensor": "Apple Watch",
+   "placement": "right wrist",
+   "people": 101,
+   "sets": 1209
+  },
+  "recgym": {
+   "used": false,
+   "why": "Acceleration was published without gravity, which the model needs and which cannot be rebuilt.",
+   "url": "https://doi.org/10.24432/C5PW4K",
+   "copy_tested": "https://huggingface.co/datasets/yonful/gem-analysis-recgym (RecGym.csv)",
+   "sha256": "2031c077a57e93d6b5c39da198470cb6c9b1a3c0652ab57cfc5d6a39bfa840e9",
+   "licence": "CC BY 4.0 (UCI and the authors' page). The MIT tag on Hugging Face is the uploader's.",
+   "placement": "wrist, side and direction not stated",
+   "native_rate_hz": 20,
+   "people": 10,
+   "gravity_explains": {
+    "best_of_all": 0.0,
+    "ArmCurl": -0.1,
+    "BenchPress": 0.0,
+    "Squat": -0.02,
+    "Null": 0.0
+   },
+   "gravity_explains_control": {
+    "apple watch, total acceleration": 0.69,
+    "apple watch, without gravity": -0.03
+   }
+  },
+  "biceps-fatigue": {
+   "used": false,
+   "why": "Ten sheets hold four recordings. Six are copies multiplied by a constant, passed off as other people.",
+   "url": "https://doi.org/10.5281/zenodo.3698242",
+   "licence": "CC BY 4.0",
+   "copies": {
+    "P0": "0.90253 x P6",
+    "P2": "P0",
+    "P8": "0.81456 x P6",
+    "P7": "0.84320 x P4",
+    "P5": "0.91230 x P3",
+    "P9": "P5"
+   },
+   "people": 4
+  },
+  "soro-crossfit": {
+   "used": false,
+   "why": "No licence for the data. CC BY 4.0 is the paper's.",
+   "url": "https://doi.org/10.3390/s19030714",
+   "people": 54
+  },
+  "ulift": {
+   "used": false,
+   "why": "No licence, and no gyro.",
+   "url": "https://github.com/JeiKeiLim/uLift-dataset"
+  }
+ },
+ "applewatch-gym": {
+  "people": 1,
+  "split": {
+   "applewatch-gym-1": "val"
+  },
+  "files": 164,
+  "hours": 3.46,
+  "sets": 149,
+  "set_hours": 2.14,
+  "sets_with_confirmed_reps": 117,
+  "confirmed_reps": 1320,
+  "sets_by_class": {
+   "barbell-incline-bench-press": 2,
+   "dumbbell-bicep-curl": 17,
+   "dumbbell-lateral-raise": 2,
+   "dumbbell-overhead-tricep-extension": 3,
+   "dumbbell-shoulder-press": 5,
+   "lat-pulldown": 7,
+   "no class": 74,
+   "pull-up": 22,
+   "seated-cable-row": 17
+  },
+  "exports": {
+   "core motion, g": 161,
+   "android, m/s2 upwards, converted": [
+    "040125_SAOCTE_W11_S2_R10-2025-01-04_15-25-10.csv",
+    "100125_IDBC_W7_5_S2_R12-2025-01-10_15-16-15.csv",
+    "291124_SACLR_W4_5_S2_R15-2024-11-29_15-49-11.csv"
+   ],
+   "gravity_length_before": [
+    1.0,
+    9.8067
+   ]
+  },
+  "lifts": {
+   "(30 Incline Dumbbell Bench Press)": {
+    "sets": 14,
+    "minutes": 12.4,
+    "gravity": [
+     -0.973,
+     -0.071,
+     -0.059
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.122,
+    "gyro_rms_rad_s": 0.452,
+    "gravity_left_g": 0.019
+   },
+   "(45 Incline Dumbbell Bench Press)": {
+    "sets": 3,
+    "minutes": 3.2,
+    "gravity": [
+     -0.986,
+     -0.098,
+     -0.033
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.117,
+    "gyro_rms_rad_s": 0.424,
+    "gravity_left_g": 0.012
+   },
+   "(Close Grip Overhead Cable Tricep Ext)": {
+    "sets": 1,
+    "minutes": 0.8,
+    "gravity": [
+     -0.369,
+     -0.658,
+     0.439
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.195,
+    "gyro_rms_rad_s": 1.057,
+    "gravity_left_g": 0.008
+   },
+   "(Dumbbell Wrist Curl)": {
+    "sets": 4,
+    "minutes": 4.5,
+    "gravity": [
+     0.194,
+     0.448,
+     0.858
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.067,
+    "gyro_rms_rad_s": 0.322,
+    "gravity_left_g": 0.008
+   },
+   "(Machine Incline Bench Press)": {
+    "sets": 3,
+    "minutes": 1.7,
+    "gravity": [
+     -0.819,
+     0.186,
+     -0.49
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.129,
+    "gyro_rms_rad_s": 0.715,
+    "gravity_left_g": 0.014
+   },
+   "(Machine Shoulder Press)": {
+    "sets": 3,
+    "minutes": 2.0,
+    "gravity": [
+     -0.915,
+     0.057,
+     -0.353
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.158,
+    "gyro_rms_rad_s": 0.659,
+    "gravity_left_g": 0.016
+   },
+   "(Machine Tricep Extension)": {
+    "sets": 10,
+    "minutes": 11.8,
+    "gravity": [
+     -0.598,
+     0.196,
+     -0.403
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.123,
+    "gyro_rms_rad_s": 1.087,
+    "gravity_left_g": 0.015
+   },
+   "(Mid Grip T bar rows)": {
+    "sets": 4,
+    "minutes": 2.6,
+    "gravity": [
+     0.73,
+     0.222,
+     -0.596
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.187,
+    "gyro_rms_rad_s": 0.68,
+    "gravity_left_g": 0.01
+   },
+   "(Preacher Curls)": {
+    "sets": 6,
+    "minutes": 6.1,
+    "gravity": [
+     -0.264,
+     0.382,
+     0.469
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.145,
+    "gyro_rms_rad_s": 1.162,
+    "gravity_left_g": 0.008
+   },
+   "(Single Arm Cable Lateral Raise)": {
+    "sets": 12,
+    "minutes": 13.5,
+    "gravity": [
+     0.776,
+     0.41,
+     -0.193
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.253,
+    "gyro_rms_rad_s": 1.224,
+    "gravity_left_g": 0.02
+   },
+   "(Single Arm Overhead Cable Tricep Ext)": {
+    "sets": 14,
+    "minutes": 13.6,
+    "gravity": [
+     -0.318,
+     -0.71,
+     0.164
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.185,
+    "gyro_rms_rad_s": 1.265,
+    "gravity_left_g": 0.015
+   },
+   "barbell-incline-bench-press": {
+    "sets": 2,
+    "minutes": 1.3,
+    "gravity": [
+     -0.982,
+     -0.046,
+     -0.003
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.162,
+    "gyro_rms_rad_s": 0.516,
+    "gravity_left_g": 0.008
+   },
+   "dumbbell-bicep-curl": {
+    "sets": 17,
+    "minutes": 14.5,
+    "gravity": [
+     0.159,
+     0.432,
+     0.501
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.137,
+    "gyro_rms_rad_s": 1.3,
+    "gravity_left_g": 0.02
+   },
+   "dumbbell-lateral-raise": {
+    "sets": 2,
+    "minutes": 1.7,
+    "gravity": [
+     0.547,
+     0.207,
+     -0.668
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.129,
+    "gyro_rms_rad_s": 0.824,
+    "gravity_left_g": 0.009
+   },
+   "dumbbell-overhead-tricep-extension": {
+    "sets": 3,
+    "minutes": 3.4,
+    "gravity": [
+     -0.413,
+     -0.711,
+     0.274
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.094,
+    "gyro_rms_rad_s": 0.974,
+    "gravity_left_g": 0.013
+   },
+   "dumbbell-shoulder-press": {
+    "sets": 5,
+    "minutes": 3.9,
+    "gravity": [
+     -0.979,
+     -0.123,
+     -0.101
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.124,
+    "gyro_rms_rad_s": 0.462,
+    "gravity_left_g": 0.014
+   },
+   "lat-pulldown": {
+    "sets": 7,
+    "minutes": 4.7,
+    "gravity": [
+     -0.929,
+     0.012,
+     -0.315
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.21,
+    "gyro_rms_rad_s": 0.826,
+    "gravity_left_g": 0.024
+   },
+   "pull-up": {
+    "sets": 22,
+    "minutes": 14.9,
+    "gravity": [
+     -0.964,
+     0.001,
+     -0.132
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.118,
+    "gyro_rms_rad_s": 0.68,
+    "gravity_left_g": 0.017
+   },
+   "seated-cable-row": {
+    "sets": 17,
+    "minutes": 11.9,
+    "gravity": [
+     0.149,
+     0.93,
+     -0.101
+    ],
+    "gravity_length": 1.0,
+    "gravity_length_worst": 0.0,
+    "accel_rms_g": 0.203,
+    "gyro_rms_rad_s": 0.738,
+    "gravity_left_g": 0.016
+   }
+  },
+  "physics": {
+   "(30 Incline Dumbbell Bench Press)": {
+    "correlation": 0.997,
+    "slope": 0.994,
+    "recordings": 14
+   },
+   "(45 Incline Dumbbell Bench Press)": {
+    "correlation": 0.998,
+    "slope": 0.989,
+    "recordings": 3
+   },
+   "(Close Grip Overhead Cable Tricep Ext)": {
+    "correlation": 0.996,
+    "slope": 0.995,
+    "recordings": 1
+   },
+   "(Dumbbell Wrist Curl)": {
+    "correlation": 0.991,
+    "slope": 0.963,
+    "recordings": 4
+   },
+   "(Machine Incline Bench Press)": {
+    "correlation": 0.99,
+    "slope": 0.987,
+    "recordings": 3
+   },
+   "(Machine Shoulder Press)": {
+    "correlation": 0.992,
+    "slope": 0.99,
+    "recordings": 3
+   },
+   "(Machine Tricep Extension)": {
+    "correlation": 0.999,
+    "slope": 1.0,
+    "recordings": 10
+   },
+   "(Mid Grip T bar rows)": {
+    "correlation": 0.997,
+    "slope": 0.995,
+    "recordings": 4
+   },
+   "(Preacher Curls)": {
+    "correlation": 0.997,
+    "slope": 0.994,
+    "recordings": 6
+   },
+   "(Single Arm Cable Lateral Raise)": {
+    "correlation": 0.997,
+    "slope": 1.001,
+    "recordings": 12
+   },
+   "(Single Arm Overhead Cable Tricep Ext)": {
+    "correlation": 0.997,
+    "slope": 1.0,
+    "recordings": 14
+   },
+   "barbell-incline-bench-press": {
+    "correlation": 0.995,
+    "slope": 0.986,
+    "recordings": 2
+   },
+   "dumbbell-bicep-curl": {
+    "correlation": 0.998,
+    "slope": 0.998,
+    "recordings": 17
+   },
+   "dumbbell-lateral-raise": {
+    "correlation": 0.998,
+    "slope": 0.999,
+    "recordings": 2
+   },
+   "dumbbell-overhead-tricep-extension": {
+    "correlation": 0.998,
+    "slope": 0.999,
+    "recordings": 3
+   },
+   "dumbbell-shoulder-press": {
+    "correlation": 0.997,
+    "slope": 0.992,
+    "recordings": 5
+   },
+   "lat-pulldown": {
+    "correlation": 0.998,
+    "slope": 1.001,
+    "recordings": 7
+   },
+   "pull-up": {
+    "correlation": 0.999,
+    "slope": 0.998,
+    "recordings": 22
+   },
+   "seated-cable-row": {
+    "correlation": 0.998,
+    "slope": 0.996,
+    "recordings": 17
+   }
+  },
+  "lever_m": {
+   "median": 0.258,
+   "share_positive": 0.956,
+   "sets": 68
+  },
+  "gravity_share": {
+   "total acceleration": {
+    "explained": 0.62,
+    "length_g": 0.996
+   },
+   "user acceleration": {
+    "explained": -0.01,
+    "length_g": 0.025
+   }
+  },
+  "split_gravity_error_deg": {
+   "median": 0.69,
+   "p95": 2.37
+  },
+  "rulers": {
+   "recofit people": {
+    "exercises": {
+     "dumbbell-bicep-curl": {
+      "cosine": -0.162,
+      "spread": -0.877,
+      "ruler": [
+       0.158,
+       0.279,
+       -0.405
+      ]
+     },
+     "dumbbell-lateral-raise": {
+      "cosine": 0.939,
+      "spread": 0.032,
+      "ruler": [
+       0.511,
+       0.091,
+       -0.305
+      ]
+     },
+     "dumbbell-overhead-tricep-extension": {
+      "cosine": 0.973,
+      "spread": 0.977,
+      "ruler": [
+       -0.591,
+       -0.627,
+       0.216
+      ]
+     },
+     "dumbbell-shoulder-press": {
+      "cosine": 0.993,
+      "spread": 0.88,
+      "ruler": [
+       -0.914,
+       -0.193,
+       -0.02
+      ]
+     }
+    },
+    "mean_cosine_if_worn": {
+     "left wrist, crown to the hand": 0.686,
+     "left wrist, crown to the elbow": -0.744,
+     "right wrist, crown to the elbow": -0.253,
+     "right wrist, crown to the hand": 0.194
+    },
+    "mounting": {
+     "in_use": 0.718,
+     "best_other": 0.687,
+     "in_use_wins": true
+    }
+   },
+   "virtual gym": {
+    "exercises": {
+     "barbell-incline-bench-press": {
+      "cosine": 0.995,
+      "spread": 0.957,
+      "ruler": [
+       -0.941,
+       -0.127,
+       0.047
+      ]
+     },
+     "dumbbell-bicep-curl": {
+      "cosine": 0.968,
+      "spread": 0.805,
+      "ruler": [
+       0.31,
+       0.388,
+       0.436
+      ]
+     },
+     "dumbbell-lateral-raise": {
+      "cosine": 0.987,
+      "spread": 0.875,
+      "ruler": [
+       0.606,
+       0.091,
+       -0.601
+      ]
+     },
+     "dumbbell-overhead-tricep-extension": {
+      "cosine": 0.925,
+      "spread": 0.836,
+      "ruler": [
+       -0.386,
+       -0.721,
+       -0.056
+      ]
+     },
+     "dumbbell-shoulder-press": {
+      "cosine": 0.963,
+      "spread": 0.925,
+      "ruler": [
+       -0.889,
+       -0.243,
+       0.121
+      ]
+     },
+     "lat-pulldown": {
+      "cosine": 0.975,
+      "spread": 0.893,
+      "ruler": [
+       -0.913,
+       -0.139,
+       -0.155
+      ]
+     },
+     "pull-up": {
+      "cosine": 0.978,
+      "spread": 0.864,
+      "ruler": [
+       -0.913,
+       -0.082,
+       0.05
+      ]
+     },
+     "seated-cable-row": {
+      "cosine": 0.86,
+      "spread": 0.556,
+      "ruler": [
+       0.221,
+       0.582,
+       -0.434
+      ]
+     }
+    },
+    "mean_cosine_if_worn": {
+     "left wrist, crown to the hand": 0.956,
+     "left wrist, crown to the elbow": -0.685,
+     "right wrist, crown to the elbow": -0.208,
+     "right wrist, crown to the hand": 0.479
+    },
+    "mounting": {
+     "in_use": 0.877,
+     "best_other": 0.633,
+     "in_use_wins": true
+    }
+   }
+  },
+  "checks": {
+   "gravity is 1 g long": true,
+   "gyro turns gravity the right way, in rad/s": true,
+   "acceleration has Core Motion's sign": true,
+   "hardly any gravity in user acceleration": true,
+   "worn as we think": true,
+   "no other mounting fits better": true
+  }
+ }
+}

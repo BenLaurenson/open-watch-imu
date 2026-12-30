@@ -1,0 +1,289 @@
+{
+ "physics": {
+  "mmfit": {
+   "bicep_curls": {
+    "correlation": 0.887,
+    "slope": 0.821,
+    "recordings": 118
+   },
+   "lateral_shoulder_raises": {
+    "correlation": 0.6,
+    "slope": 0.585,
+    "recordings": 112
+   },
+   "pushups": {
+    "correlation": 0.981,
+    "slope": 1.077,
+    "recordings": 130
+   },
+   "rest": {
+    "correlation": 0.576,
+    "slope": 0.597,
+    "recordings": 1186
+   },
+   "situps": {
+    "correlation": 0.892,
+    "slope": 1.181,
+    "recordings": 130
+   },
+   "tricep_extensions": {
+    "correlation": 0.937,
+    "slope": 1.017,
+    "recordings": 128
+   }
+  },
+  "wisdm": {
+   "brushing teeth": {
+    "correlation": 0.827,
+    "slope": 1.123,
+    "recordings": 44
+   },
+   "drinking": {
+    "correlation": 0.929,
+    "slope": 1.037,
+    "recordings": 44
+   },
+   "eating a sandwich": {
+    "correlation": 0.929,
+    "slope": 1.04,
+    "recordings": 44
+   },
+   "eating chips": {
+    "correlation": 0.922,
+    "slope": 1.044,
+    "recordings": 44
+   },
+   "eating pasta": {
+    "correlation": 0.948,
+    "slope": 1.042,
+    "recordings": 44
+   },
+   "eating soup": {
+    "correlation": 0.944,
+    "slope": 1.02,
+    "recordings": 44
+   },
+   "folding clothes": {
+    "correlation": 0.659,
+    "slope": 0.797,
+    "recordings": 44
+   },
+   "sitting": {
+    "correlation": 0.847,
+    "slope": 1.033,
+    "recordings": 44
+   },
+   "standing": {
+    "correlation": 0.727,
+    "slope": 0.787,
+    "recordings": 44
+   },
+   "writing": {
+    "correlation": 0.807,
+    "slope": 1.02,
+    "recordings": 44
+   }
+  },
+  "realdisp left": {
+   "arms inner rotation": {
+    "correlation": 0.756,
+    "slope": 0.949,
+    "recordings": 26
+   },
+   "unlabelled": {
+    "correlation": 0.266,
+    "slope": 0.269,
+    "recordings": 918
+   },
+   "waist rotation": {
+    "correlation": 0.756,
+    "slope": 0.544,
+    "recordings": 26
+   }
+  },
+  "realdisp right": {
+   "arms inner rotation": {
+    "correlation": 0.808,
+    "slope": 1.008,
+    "recordings": 24
+   },
+   "cycling": {
+    "correlation": 0.872,
+    "slope": 1.184,
+    "recordings": 18
+   },
+   "unlabelled": {
+    "correlation": 0.285,
+    "slope": 0.294,
+    "recordings": 844
+   },
+   "waist rotation": {
+    "correlation": 0.724,
+    "slope": 0.511,
+    "recordings": 24
+   },
+   "walking": {
+    "correlation": 0.149,
+    "slope": 0.162,
+    "recordings": 24
+   }
+  }
+ },
+ "gravity": {
+  "mmfit": {
+   "rest": [
+    0.407,
+    0.452,
+    -0.232
+   ],
+   "squats": [
+    0.129,
+    0.136,
+    -0.811
+   ],
+   "pushups": [
+    0.906,
+    0.22,
+    -0.293
+   ],
+   "dumbbell_shoulder_press": [
+    -0.934,
+    -0.309,
+    -0.067
+   ],
+   "lunges": [
+    0.952,
+    0.24,
+    -0.112
+   ],
+   "dumbbell_rows": [
+    0.816,
+    0.483,
+    0.005
+   ],
+   "situps": [
+    -0.277,
+    -0.627,
+    -0.077
+   ],
+   "tricep_extensions": [
+    -0.341,
+    -0.682,
+    0.378
+   ],
+   "bicep_curls": [
+    0.495,
+    0.379,
+    0.072
+   ],
+   "lateral_shoulder_raises": [
+    0.167,
+    0.293,
+    -0.648
+   ],
+   "jumping_jacks": [
+    0.049,
+    0.238,
+    -0.309
+   ]
+  },
+  "realdisp left": {
+   "walking": [
+    0.869,
+    0.315,
+    -0.192
+   ],
+   "cycling": [
+    0.196,
+    0.606,
+    -0.642
+   ],
+   "rowing machine": [
+    0.027,
+    0.492,
+    -0.777
+   ]
+  },
+  "realdisp right": {
+   "walking": [
+    0.853,
+    0.305,
+    -0.205
+   ],
+   "cycling": [
+    0.198,
+    0.638,
+    -0.603
+   ],
+   "rowing machine": [
+    0.064,
+    0.447,
+    -0.776
+   ]
+  },
+  "wisdm": {
+   "walking": [
+    0.779,
+    0.175,
+    -0.035
+   ],
+   "standing": [
+    0.79,
+    0.312,
+    -0.106
+   ],
+   "typing": [
+    -0.062,
+    0.488,
+    -0.792
+   ],
+   "writing": [
+    -0.018,
+    0.87,
+    -0.308
+   ]
+  }
+ },
+ "cosine": {
+  "wisdm on mmfit": {
+   "standing / rest": 0.874,
+   "walking / rest": 0.777,
+   "stairs / rest": 0.891
+  },
+  "realdisp left on wisdm": {
+   "walking / walking": 0.979,
+   "jogging / jogging": 0.689,
+   "running / jogging": 0.834
+  },
+  "realdisp left on mmfit": {
+   "walking / rest": 0.88,
+   "jumping jacks / jumping_jacks": 0.863
+  },
+  "realdisp right on wisdm": {
+   "walking / walking": 0.977,
+   "jogging / jogging": 0.753,
+   "running / jogging": 0.922
+  },
+  "realdisp right on mmfit": {
+   "walking / rest": 0.881,
+   "jumping jacks / jumping_jacks": 0.848
+  }
+ },
+ "mounting": {
+  "wisdm on mmfit": {
+   "in_use": 0.905,
+   "best_other": 0.797,
+   "in_use_wins": true
+  },
+  "realdisp left on wisdm": {
+   "in_use": 0.904,
+   "best_other": 0.717,
+   "in_use_wins": true
+  },
+  "realdisp right on wisdm": {
+   "in_use": 0.917,
+   "best_other": 0.738,
+   "in_use_wins": true
+  }
+ }
+}

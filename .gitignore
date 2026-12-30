@@ -1,0 +1,34 @@
+# Secrets & local env
+.env
+*.env.local
+
+# Swift / Xcode build artifacts
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Node / Cloudflare Wrangler
+node_modules/
+.wrangler/
+dist/
+
+# Python / ML environments & large datasets
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+ml/data/
+ml/checkpoints/
+ml/reports/
+ml/MUJOCO_LOG.TXT
+ml/hillclimb/runs/
+ml/hillclimb/streams/
+ml/hillclimb/candidates/
+ml/hillclimb/replay/
+
+# macOS
+.DS_Store

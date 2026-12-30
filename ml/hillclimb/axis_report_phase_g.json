@@ -1,0 +1,292 @@
+{
+ "mmfit": "not opened",
+ "terms": "Private, non-commercial use only. See kinetix_ml/bigthree100.py.",
+ "native_rate_hz": {
+  "least": 100.13,
+  "median": 100.14,
+  "most": 100.15
+ },
+ "summary": {
+  "train": {
+   "people": 62,
+   "sets": 738,
+   "hours": 14.93,
+   "by_class": {
+    "barbell-back-squat": 246,
+    "barbell-bench-press": 246,
+    "barbell-deadlift": 141,
+    "barbell-romanian-deadlift": 66,
+    "no class (mixed deadlift)": 39
+   },
+   "reps_agree_exactly": 719,
+   "reps_agree_within_1": 724,
+   "with_rpe": 738,
+   "rpe_8_or_more": 27,
+   "rpe_9_or_more": 7,
+   "seconds_before_first_rep": 0.62,
+   "seconds_after_last_rep": 1.5
+  },
+  "val": {
+   "people": 18,
+   "sets": 216,
+   "hours": 4.01,
+   "by_class": {
+    "barbell-back-squat": 72,
+    "barbell-bench-press": 72,
+    "barbell-deadlift": 49,
+    "barbell-romanian-deadlift": 15,
+    "no class (mixed deadlift)": 8
+   },
+   "reps_agree_exactly": 213,
+   "reps_agree_within_1": 214,
+   "with_rpe": 216,
+   "rpe_8_or_more": 18,
+   "rpe_9_or_more": 4,
+   "seconds_before_first_rep": 0.6,
+   "seconds_after_last_rep": 1.21
+  },
+  "test": {
+   "people": 18,
+   "sets": 215,
+   "hours": 4.23,
+   "by_class": {
+    "barbell-back-squat": 72,
+    "barbell-bench-press": 71,
+    "barbell-deadlift": 45,
+    "barbell-romanian-deadlift": 16,
+    "no class (mixed deadlift)": 11
+   },
+   "reps_agree_exactly": 214,
+   "reps_agree_within_1": 214,
+   "with_rpe": 215,
+   "rpe_8_or_more": 10,
+   "rpe_9_or_more": 3,
+   "seconds_before_first_rep": 0.6,
+   "seconds_after_last_rep": 1.56
+  }
+ },
+ "crown": {
+  "people": 98,
+  "turned_around": [],
+  "gravity_x": {
+   "DL": {
+    "least": 0.499,
+    "median": 0.979,
+    "most": 0.996
+   },
+   "BP": {
+    "least": -0.993,
+    "median": -0.965,
+    "most": -0.878
+   },
+   "SQ": {
+    "least": -0.98,
+    "median": -0.823,
+    "most": -0.506
+   }
+  }
+ },
+ "lifts": {
+  "(DL)": {
+   "sets": 47,
+   "minutes": 61.2,
+   "gravity": [
+    0.972,
+    -0.011,
+    -0.12
+   ],
+   "gravity_length": 1.0,
+   "gravity_length_worst": 0.0,
+   "accel_rms_g": 0.156,
+   "gyro_rms_rad_s": 0.391,
+   "gravity_left_g": 0.068
+  },
+  "barbell-back-squat": {
+   "sets": 318,
+   "minutes": 371.8,
+   "gravity": [
+    -0.806,
+    0.105,
+    -0.495
+   ],
+   "gravity_length": 1.0,
+   "gravity_length_worst": 0.0,
+   "accel_rms_g": 0.213,
+   "gyro_rms_rad_s": 0.393,
+   "gravity_left_g": 0.026
+  },
+  "barbell-bench-press": {
+   "sets": 318,
+   "minutes": 336.1,
+   "gravity": [
+    -0.958,
+    -0.093,
+    0.12
+   ],
+   "gravity_length": 1.0,
+   "gravity_length_worst": 0.0,
+   "accel_rms_g": 0.208,
+   "gyro_rms_rad_s": 0.686,
+   "gravity_left_g": 0.068
+  },
+  "barbell-deadlift": {
+   "sets": 190,
+   "minutes": 234.4,
+   "gravity": [
+    0.961,
+    -0.043,
+    -0.093
+   ],
+   "gravity_length": 1.0,
+   "gravity_length_worst": 0.0,
+   "accel_rms_g": 0.244,
+   "gyro_rms_rad_s": 0.524,
+   "gravity_left_g": 0.027
+  },
+  "barbell-romanian-deadlift": {
+   "sets": 81,
+   "minutes": 92.6,
+   "gravity": [
+    0.976,
+    -0.025,
+    -0.046
+   ],
+   "gravity_length": 1.0,
+   "gravity_length_worst": 0.0,
+   "accel_rms_g": 0.224,
+   "gyro_rms_rad_s": 0.506,
+   "gravity_left_g": 0.038
+  }
+ },
+ "physics": {
+  "barbell-back-squat": {
+   "correlation": 0.997,
+   "slope": 0.987,
+   "recordings": 318
+  },
+  "barbell-bench-press": {
+   "correlation": 0.996,
+   "slope": 0.988,
+   "recordings": 318
+  },
+  "barbell-romanian-deadlift": {
+   "correlation": 0.997,
+   "slope": 0.987,
+   "recordings": 81
+  }
+ },
+ "lever_m": {
+  "median": 1.29,
+  "share_positive": 0.774,
+  "sets": 62
+ },
+ "gravity_share": {
+  "total acceleration": {
+   "explained": 0.27,
+   "length_g": 1.002
+  },
+  "user acceleration": {
+   "explained": -0.0,
+   "length_g": 0.028
+  }
+ },
+ "split_gravity_error_deg": {
+  "median": 0.39,
+  "p95": 1.45
+ },
+ "rulers": {
+  "recofit people": {
+   "exercises": {
+    "barbell-bench-press": {
+     "cosine": 0.999,
+     "spread": 0.956,
+     "ruler": [
+      -0.966,
+      -0.079,
+      0.082
+     ]
+    }
+   },
+   "mean_cosine_if_worn": {
+    "left wrist, crown to the hand": 0.999,
+    "left wrist, crown to the elbow": -0.978,
+    "right wrist, crown to the elbow": -0.963,
+    "right wrist, crown to the hand": 0.983
+   },
+   "mounting": {
+    "in_use": 0.934,
+    "best_other": 0.907,
+    "in_use_wins": true
+   }
+  },
+  "virtual gym": {
+   "exercises": {
+    "barbell-back-squat": {
+     "cosine": 0.897,
+     "spread": 0.806,
+     "ruler": [
+      -0.662,
+      0.491,
+      -0.39
+     ]
+    },
+    "barbell-bench-press": {
+     "cosine": 1.0,
+     "spread": 0.924,
+     "ruler": [
+      -0.929,
+      -0.104,
+      0.142
+     ]
+    },
+    "barbell-deadlift": {
+     "cosine": 0.996,
+     "spread": 0.98,
+     "ruler": [
+      0.988,
+      -0.006,
+      -0.014
+     ]
+    },
+    "barbell-romanian-deadlift": {
+     "cosine": 0.997,
+     "spread": 0.985,
+     "ruler": [
+      0.98,
+      -0.038,
+      -0.12
+     ]
+    }
+   },
+   "mean_cosine_if_worn": {
+    "left wrist, crown to the hand": 0.972,
+    "left wrist, crown to the elbow": -0.848,
+    "right wrist, crown to the elbow": -0.813,
+    "right wrist, crown to the hand": 0.937
+   },
+   "mounting": {
+    "in_use": 0.896,
+    "best_other": 0.799,
+    "in_use_wins": true
+   }
+  }
+ },
+ "checks": {
+  "gravity is 1 g long": true,
+  "gyro turns gravity the right way, in rad/s": true,
+  "acceleration has Core Motion's sign": true,
+  "hardly any gravity in user acceleration": true,
+  "worn as we think": true,
+  "no other mounting fits better": true,
+  "everybody wore it the same way": true,
+  "100 Hz": true
+ },
+ "squat_time_in_upper_half": {
+  "median": 0.597,
+  "share_of_sets_above_half": 0.978
+ },
+ "gravity_left_g": {
+  "median": 0.008,
+  "p99": 0.026
+ }
+}
