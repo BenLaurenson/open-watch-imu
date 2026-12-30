@@ -2,10 +2,10 @@
 
 Public Cloudflare R2 + Cloudflare Worker backend for community-contributed 50 Hz Apple Watch wrist IMU recordings of strength training, labelled with exercise IDs, rep indices, watch hardware metadata, and real-world auto-detection accuracy diffs.
 
-- **Live dataset & stats:** [https://kinetix-open-dataset.lift-app.workers.dev](https://kinetix-open-dataset.lift-app.workers.dev)
-- **Live JSON manifest:** [https://kinetix-open-dataset.lift-app.workers.dev/index.json](https://kinetix-open-dataset.lift-app.workers.dev/index.json)
-- **Live aggregate stats:** [https://kinetix-open-dataset.lift-app.workers.dev/api/v1/stats](https://kinetix-open-dataset.lift-app.workers.dev/api/v1/stats)
-- **Privacy guarantee:** [https://kinetix-open-dataset.lift-app.workers.dev/privacy](https://kinetix-open-dataset.lift-app.workers.dev/privacy)
+- **Live dataset & stats:** [https://dataset.lift-app.workers.dev](https://dataset.lift-app.workers.dev)
+- **Live JSON manifest:** [https://dataset.lift-app.workers.dev/index.json](https://dataset.lift-app.workers.dev/index.json)
+- **Live aggregate stats:** [https://dataset.lift-app.workers.dev/api/v1/stats](https://dataset.lift-app.workers.dev/api/v1/stats)
+- **Privacy guarantee:** [https://dataset.lift-app.workers.dev/privacy](https://dataset.lift-app.workers.dev/privacy)
 - **License:** [CC0 1.0 Universal (Public Domain)](LICENSE)
 
 ## Why This Exists
@@ -75,6 +75,6 @@ npm test
 
 # Deploy your own mirror on Cloudflare Workers + R2
 npx wrangler login
-npx wrangler r2 bucket create kinetix-open-dataset
+npx wrangler r2 bucket create open-watch-imu-dataset
 npx wrangler deploy
 ```

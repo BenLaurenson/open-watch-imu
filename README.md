@@ -13,7 +13,7 @@ This repository open-sources the complete sensing, machine learning, and data st
 1. **Bundled MIT-Safe Core ML Model (`models/ExerciseEncoder.mlpackage`, `1.89 MB`)**: A Physics SE-Res2TCN (`0.28 ms/window` on Apple Silicon CPU) that classifies **31 exercises + `null`**, emits a **64-D movement embedding** for 1-shot personal exercise teaching, and predicts real-time lifting activity from 2.56 s of 50 Hz wrist IMU data.
 2. **MuJoCo 3D Virtual Gym & PyTorch Pipeline (`ml/`)**: Generates 217+ hours of biomechanically plausible synthetic lifters across all 31 exercises, combines them with permissively licensed public datasets, distills multi-family teacher committees (`SE-Res2TCN`, `Conv-Conformer`, `Dual-Branch TCN`), and exports verified FP16-weight / FP32-compute Core ML packages.
 3. **Pure Swift 6 Motion & DSP Engine (`swift/`)**: Zero-UI Swift package (`OpenWatchIMU`) implementing the exact on-device watch signal processing: 50 Hz canonical wrist framing, `RepEnds` peak/valley rep counting, fixed-hand bodyweight detection (push-ups, pull-ups, dips), velocity & Reps-in-Reserve (RIR) estimation, AirPods head-motion fusion, 1-shot prototype matching, and the `KinetixReplay` end-to-end benchmark CLI.
-4. **Open Apple Watch Wrist IMU Dataset (`community-dataset/`, CC0 1.0)**: Live Cloudflare R2 + Worker backend at [kinetix-open-dataset.lift-app.workers.dev](https://kinetix-open-dataset.lift-app.workers.dev) collecting strictly anonymized 50 Hz Apple Watch workouts in the public domain.
+4. **Open Apple Watch Wrist IMU Dataset (`community-dataset/`, CC0 1.0)**: Live Cloudflare R2 + Worker backend at [dataset.lift-app.workers.dev](https://dataset.lift-app.workers.dev) collecting strictly anonymized 50 Hz Apple Watch workouts in the public domain.
 
 ---
 
@@ -34,7 +34,7 @@ Every score below comes from streaming continuous recordings through the **exact
 
 ## Open Apple Watch Wrist IMU Dataset (CC0 1.0)
 
-Live dashboard & API: **[https://kinetix-open-dataset.lift-app.workers.dev](https://kinetix-open-dataset.lift-app.workers.dev)**
+Live dashboard & API: **[https://dataset.lift-app.workers.dev](https://dataset.lift-app.workers.dev)**
 
 Download every community-contributed Apple Watch workout (50 Hz gzipped CSV + per-set detection diff JSON) in one command:
 
@@ -43,7 +43,7 @@ python3 community-dataset/scripts/download_dataset.py
 ```
 
 - **Schema:** `timestamp,ax,ay,az,gx,gy,gz,grav_x,grav_y,grav_z,exercise_id,set_id,rep_index` (timestamps zeroed to `0.0` s)
-- **Zero PII / Zero HealthKit:** No names, emails, device IDs, IP logs, heart rate, calories, weights lifted, notes, custom exercise names, or exact workout timestamps. See [community-dataset/README.md](community-dataset/README.md) and the live [/privacy](https://kinetix-open-dataset.lift-app.workers.dev/privacy) spec.
+- **Zero PII / Zero HealthKit:** No names, emails, device IDs, IP logs, heart rate, calories, weights lifted, notes, custom exercise names, or exact workout timestamps. See [community-dataset/README.md](community-dataset/README.md) and the live [/privacy](https://dataset.lift-app.workers.dev/privacy) spec.
 - **License:** [CC0 1.0 Universal](community-dataset/LICENSE) (public domain).
 
 ---

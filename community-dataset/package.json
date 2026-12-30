@@ -1,8 +1,8 @@
 {
-  "name": "kinetix-open-dataset",
+  "name": "open-watch-imu-dataset",
   "version": "1.0.0",
   "private": true,
-  "description": "Public Cloudflare R2 + Worker backend for the Kinetix Open Apple Watch Strength IMU Dataset (CC0 1.0).",
+  "description": "Public Cloudflare R2 + Worker backend for the Open Apple Watch Strength IMU Dataset (CC0 1.0).",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

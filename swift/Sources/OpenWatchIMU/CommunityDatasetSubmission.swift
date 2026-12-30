@@ -7,7 +7,7 @@ import Foundation
 /// HealthKit metrics (heart rate, calories, sleep, HRV, sex, DOB, height, bodyweight), weights lifted,
 /// workout titles, workout notes, gym names, injuries, GPS/location, or wall-clock timestamps.
 public enum CommunityDataset {
-    public static let defaultBaseURL = URL(string: "https://kinetix-open-dataset.lift-app.workers.dev")!
+    public static let defaultBaseURL = URL(string: "https://dataset.lift-app.workers.dev")!
     public static let privacyPolicyURL = defaultBaseURL.appending(path: "privacy")
     public static let modelVersion = "ExerciseEncoder-v1"
     public static let schemaVersion = 1

@@ -1,7 +1,7 @@
-name = "kinetix-open-dataset"
+name = "dataset"
 main = "src/index.ts"
 compatibility_date = "2025-12-01"
 
 [[r2_buckets]]
 binding = "DATASET_BUCKET"
-bucket_name = "kinetix-open-dataset"
+bucket_name = "open-watch-imu-dataset"

@@ -19,7 +19,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Sync the Lift Open Wrist IMU Dataset locally.")
     parser.add_argument(
         "--base-url",
-        default="https://kinetix-open-dataset.lift-app.workers.dev",
+        default="https://dataset.lift-app.workers.dev",
         help="Base URL of the Lift Open Dataset Worker",
     )
     parser.add_argument("--out", default="ml/data/watch/community", help="Destination directory for CSV + meta.json")
