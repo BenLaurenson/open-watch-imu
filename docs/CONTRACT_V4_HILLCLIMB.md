@@ -1,20 +1,20 @@
-# CONTRACT V4 — Virtual Gym Training Environment & Automated Hillclimb
+# CONTRACT V4: Virtual Gym Training Environment & Automated Hillclimb
 
-> **Goal:** Push Kinetix's real-world Apple Watch strength detection accuracy, rep counting precision, and false-positive rejection as close to 100% as physically possible across all 31+ lifts — including strict/slow fixed-hand lifts (pull-ups, chin-ups, push-ups, dips) — using a physically grounded **MuJoCo 3D Virtual Gym Environment**, expanded open-license real wrist IMU corpora, upgraded Swift signal processing, and multi-round neural architecture + distillation hillclimbing.
+> **Goal:** Push Lift's real-world Apple Watch strength detection accuracy, rep counting precision, and false-positive rejection as close to 100% as physically possible across all 31+ lifts, including strict/slow fixed-hand lifts (pull-ups, chin-ups, push-ups, dips), using a physically grounded **MuJoCo 3D Virtual Gym Environment**, expanded open-license real wrist IMU corpora, upgraded Swift signal processing, and multi-round neural architecture + distillation hillclimbing.
 
 ---
 
 ## 1. Frozen Watch & CoreML Interface (`CONTRACT_V2` Invariants)
 
-Every hillclimb candidate MUST preserve 100% drop-in compatibility with `Apps/KinetixWatch`:
+Every hillclimb candidate MUST preserve 100% drop-in compatibility with `Apps/LiftWatch`:
 - **Sampling rate:** `50.0 Hz`
 - **Canonical wrist frame:** Left wrist, crown right (`+X` toward hand, `+Y` toward pinky, `+Z` out of watch face). Right-wrist recordings MUST be mirrored into this canonical frame (`y -> -y`, `gx -> -gx`, `gz -> -gz` or exact physical wrist mirror verified on gravity + motion!).
 - **Channel order (9 channels):** `[ax, ay, az, gx, gy, gz, grav_x, grav_y, grav_z]`
 - **Core Motion sign convention:** `raw_accel = gravity + userAcceleration` (`[0, 0, 0]` in free fall), so `userAcceleration = -true_linear_acceleration_in_g`, and `gravity` points toward Earth's center (`-Z_world`) in the wrist frame (`||grav|| == 1.0`).
-- **CoreML Tensor Contract (`Apps/KinetixWatch/Resources/ExerciseEncoder.mlpackage`):**
+- **CoreML Tensor Contract (`Apps/LiftWatch/Resources/ExerciseEncoder.mlpackage`):**
   - Input: `imu_window` (`Float32`, shape `[1, 9, 128]`)
   - Outputs:
-    - `class_logits` (`Float32`, shape `[1, 32]`) matching `Apps/KinetixWatch/Resources/class_labels.json`
+    - `class_logits` (`Float32`, shape `[1, 32]`) matching `Apps/LiftWatch/Resources/class_labels.json`
     - `embedding` (`Float32`, shape `[1, 64]`, L2-normalized)
     - `active_prob` (`Float32`, shape `[1, 1]`, range `[0, 1]`)
 - **Hard Watch Deployment Gates:**
@@ -35,7 +35,7 @@ Every hillclimb candidate MUST preserve 100% drop-in compatibility with `Apps/Ki
 
 ---
 
-## 3. Virtual Gym 3D Physics Environment (`ml/src/kinetix_ml/virtual_gym/`)
+## 3. Virtual Gym 3D Physics Environment (`ml/src/lift_ml/virtual_gym/`)
 
 Owned by **Agent HC-1** (and consumed by all Phase B hillclimb rounds):
 
@@ -55,7 +55,7 @@ Owned by **Agent HC-1** (and consumed by all Phase B hillclimb rounds):
 
 ### Public Python Contract
 ```python
-# ml/src/kinetix_ml/virtual_gym/__init__.py
+# ml/src/lift_ml/virtual_gym/__init__.py
 def generate_virtual_gym_dataset(
     out_dir: Path,
     lifters: int = 600,
@@ -76,11 +76,11 @@ def export_virtual_gym_replay_streams(
 ```
 - **Cache Location:** `ml/data/virtual_gym/` (gitignored).
 - **Visual Preview Artifact:** `ml/reports/virtual_gym_preview.png` (3D MuJoCo renders + simulated Apple Watch IMU traces across key exercises).
-- **Strict Split Guarantee:** `train` (80% lifters), `val` (10% lifters), `test` (10% lifters) — disjoint `group` IDs (`vgym-lifter-XXXX`).
+- **Strict Split Guarantee:** `train` (80% lifters), `val` (10% lifters), `test` (10% lifters), with disjoint `group` IDs (`vgym-lifter-XXXX`).
 
 ---
 
-## 4. Open-License Real-World Datasets (`ml/src/kinetix_ml/real_datasets.py`)
+## 4. Open-License Real-World Datasets (`ml/src/lift_ml/real_datasets.py`)
 
 Owned by **Agent HC-2**:
 - **StrengthSense is EXCLUDED** (its Zenodo DUA restricts usage to non-commercial European research despite its CC-BY-4.0 metadata tag).
@@ -103,11 +103,11 @@ Owned by **Agent HC-2** (used by ALL hillclimb agents!):
   cd ml && uv run python hillclimb/eval_e2e.py --tag <run_tag> --checkpoint checkpoints/encoder.pt
   ```
 - **Streams Evaluated End-to-End:**
-  1. `mmfit` — ALL 21 blind real smartwatch sessions (27h, 732 sets)
-  2. `recofit_test` — Held-out RecoFit real subjects + full non-exercise false-positive check
-  3. `strengthsense_test` — Held-out StrengthSense real wrist subjects (push-ups, squats, daily hard negatives)
-  4. `vgym_test` — Held-out MuJoCo 3D Virtual Gym full episodes (all 31 lifts + strict sub-8° pull-ups/chin-ups/push-ups/dips + 25 hard negatives)
-  5. `strict` — Analytical standing-to-standing stress suite (144 strict push-up/pull-up/dip sets + hard negatives)
+  1. `mmfit`: ALL 21 blind real smartwatch sessions (27h, 732 sets)
+  2. `recofit_test`: Held-out RecoFit real subjects + full non-exercise false-positive check
+  3. `strengthsense_test`: Held-out StrengthSense real wrist subjects (push-ups, squats, daily hard negatives)
+  4. `vgym_test`: Held-out MuJoCo 3D Virtual Gym full episodes (all 31 lifts + strict sub-8° pull-ups/chin-ups/push-ups/dips + 25 hard negatives)
+  5. `strict`: Analytical standing-to-standing stress suite (144 strict push-up/pull-up/dip sets + hard negatives)
 - **Leaderboard Output:** `ml/hillclimb/leaderboard.json` (append-only array of run objects with full breakdown + `composite_score` 0..100 + `gates_passed: bool` + git/file notes) and `ml/hillclimb/LEADERBOARD.md` (human-readable ranked table!).
 
 ### Composite Hillclimb Score (`0..100`)

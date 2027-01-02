@@ -9,12 +9,12 @@ import numpy as np
 import pytest
 import torch
 
-from kinetix_ml.architectures import ARCHITECTURES, build_architecture, discover_architectures
-from kinetix_ml.architectures.dual_branch_tcn import LAGS, MACRO_CHANNELS, MICRO_CHANNELS, DualBranchTCN
-from kinetix_ml.datasets import CONTEXT, MARGIN, WINDOW, Recording
-from kinetix_ml.labels import ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
-from kinetix_ml.model import EMBEDDING_DIM, EncoderOutput
-from kinetix_ml.train import load_checkpoint, save_checkpoint
+from lift_ml.architectures import ARCHITECTURES, build_architecture, discover_architectures
+from lift_ml.architectures.dual_branch_tcn import LAGS, MACRO_CHANNELS, MICRO_CHANNELS, DualBranchTCN
+from lift_ml.datasets import CONTEXT, MARGIN, WINDOW, Recording
+from lift_ml.labels import ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
+from lift_ml.model import EMBEDDING_DIM, EncoderOutput
+from lift_ml.train import load_checkpoint, save_checkpoint
 
 HILLCLIMB = ML_ROOT / "hillclimb"
 CANDIDATE = HILLCLIMB / "candidates/b3_dual_branch.pt"
@@ -148,7 +148,7 @@ def test_checkpoint_round_trip(trained, tmp_path):
 def test_core_ml_package_matches(model, tmp_path):
     import coremltools as ct
 
-    from kinetix_ml.export_coreml import TOLERANCE, convert, package_size, parity, verify_interface
+    from lift_ml.export_coreml import TOLERANCE, convert, package_size, parity, verify_interface
 
     converted = convert(model, "test")
     verify_interface(converted)
@@ -285,4 +285,4 @@ def test_contrastive_loss_rewards_clusters():
 
 
 def test_only_owned_files_are_written():
-    assert b3.CACHE == Path("/tmp/kinetix-b3")
+    assert b3.CACHE == Path("/tmp/lift-b3")

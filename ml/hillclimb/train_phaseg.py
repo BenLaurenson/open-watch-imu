@@ -1,6 +1,6 @@
 """Phase G: what 62 real people with an Apple Watch under a barbell have to teach. PRIVATE, NON-COMMERCIAL USE ONLY.
 
-    uv run python -I -m kinetix_ml.bigthree100                                        # the recordings at 50 Hz, once
+    uv run python -I -m lift_ml.bigthree100                                           # the recordings at 50 Hz, once
     uv run python hillclimb/phasef_corpus.py                                          # everything else, once
     uv run python hillclimb/phaseg_streams.py                                         # the 18 validation people as streams
     uv run python hillclimb/train_phasee.py read A.pt B.pt --anchor D.pt               # makes these the committee
@@ -8,7 +8,7 @@
     uv run python hillclimb/train_phaseg.py soup champion.pt new.pt --weights 0.3 0.7 --out C.pt
     uv run python hillclimb/train_phaseg.py compare A.pt B.pt
 
-BigThree100 may not be used commercially (`kinetix_ml/bigthree100.py`), and neither may a model that learned from it. Every
+BigThree100 may not be used commercially (`lift_ml/bigthree100.py`), and neither may a model that learned from it. Every
 checkpoint from here says so in `data["bigthree100"]`, and the Core ML package in its metadata. `candidates/phasee_champion.pt`
 is the best model without it.
 
@@ -56,8 +56,8 @@ import train_b2_conformer as b2
 import train_phasee as phasee
 import train_phasef as phasef
 
-from kinetix_ml import bigthree100
-from kinetix_ml.labels import CLASS_LABELS, NULL_INDEX, UNKNOWN_EXERCISE, index_of
+from lift_ml import bigthree100
+from lift_ml.labels import CLASS_LABELS, NULL_INDEX, UNKNOWN_EXERCISE, index_of
 
 SOURCE = bigthree100.SOURCE
 TERMS = "data/private_noncommercial/bigthree100. NON-COMMERCIAL, private use only. Split 65/18/18 by person, seed 0"

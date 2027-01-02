@@ -21,7 +21,7 @@ import phaseg_streams
 import scoring
 from corpus import read_manifest
 
-from kinetix_ml.train import load_checkpoint
+from lift_ml.train import load_checkpoint
 
 KINDS = {"BP": "barbell-bench-press", "SQ": "barbell-back-squat", "DL": "barbell-deadlift", "RDL": "barbell-romanian-deadlift", "mixed": None}
 KEYS = (("recall", "set_recall"), ("top1", "set_top1"), ("±1", "within_1_rep"), ("exact", "exact_reps"), ("MAE", "rep_mae"))
@@ -50,11 +50,11 @@ def confusion(manifest: list[dict], reports: list[dict]) -> str:
 class Replayer:
     def __init__(self, shared_core: Path = eval_e2e.SHARED_CORE, jobs: int = 3) -> None:
         self.paths, self.jobs = phaseg_streams.build("val"), jobs
-        self.replay = eval_e2e.build_replay(shared_core.resolve(), Path("/tmp/kinetix-phaseg/replay"))
+        self.replay = eval_e2e.build_replay(shared_core.resolve(), Path("/tmp/lift-phaseg/replay"))
 
     def judge(self, checkpoint: Path, keep: Path | None = None, talk: bool = False) -> dict[str, float]:
         model, data = load_checkpoint(checkpoint)
-        with tempfile.TemporaryDirectory(prefix="kinetix-phaseg-") as folder:
+        with tempfile.TemporaryDirectory(prefix="lift-phaseg-") as folder:
             scratch, result = Path(folder), {}
             package, labels = eval_e2e.package_model("auto", model, data, scratch)
             base = [self.replay, "--model", eval_e2e.compile_model(package, scratch / "compiled"), "--labels", labels]

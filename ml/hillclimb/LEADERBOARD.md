@@ -1,4 +1,4 @@
-# Kinetix hillclimb leaderboard
+# Lift hillclimb leaderboard
 
 Written by `eval_e2e.py`. Do not edit by hand. What the columns mean is in [README.md](README.md).
 

@@ -1,4 +1,4 @@
-"""Canonical 50 Hz windows from Kinetix Watch CSVs, RecoFit and MM-Fit, plus training augmentation.
+"""Canonical 50 Hz windows from Lift Watch CSVs, RecoFit and MM-Fit, plus training augmentation.
 
 Channels are `[ax, ay, az, gx, gy, gz, grav_x, grav_y, grav_z]` in the canonical wrist frame of
 docs/CONTRACT_V2_MOTION_SYNC.md: left wrist, crown right, +X toward the hand, +Y toward the little finger,
@@ -145,7 +145,7 @@ def split_by_group(
     return tuple(windows.take(np.isin(windows.group, part)) for part in np.split(groups, edges))
 
 
-# MARK: Kinetix Watch CSV
+# MARK: Lift Watch CSV
 
 
 def _resample(t: np.ndarray, values: np.ndarray) -> np.ndarray:

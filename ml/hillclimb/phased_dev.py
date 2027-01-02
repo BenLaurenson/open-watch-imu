@@ -25,9 +25,9 @@ import scoring
 from corpus import RATE, Item, exists, read_items, read_manifest, write_stream
 from prepare_streams import STREAMS
 
-from kinetix_ml.train import load_checkpoint
+from lift_ml.train import load_checkpoint
 
-WORK = Path("/tmp/kinetix-phased")
+WORK = Path("/tmp/lift-phased")
 # Samples cut from the front, and degrees the watch is turned about the forearm and tipped up.
 REPEATS = ((0, 0.0, 0.0), (6, 10.0, 0.0), (12, -10.0, 4.0), (18, 0.0, -5.0), (3, 18.0, 5.0), (15, -18.0, -5.0))
 HEARD = {"recofit_val": 6, "openreal_val": 2}  # everyday life is long and has yet to raise an alarm
@@ -86,7 +86,7 @@ class Bench:
         return [json.loads(line) for line in log.read_text().splitlines()]
 
     def judge(self, model, checkpoint: dict, keep: Path | None = None) -> dict[str, float]:
-        with tempfile.TemporaryDirectory(prefix="kinetix-phased-") as folder:
+        with tempfile.TemporaryDirectory(prefix="lift-phased-") as folder:
             scratch = Path(folder)
             package, labels = eval_e2e.package_model("auto", model, checkpoint, scratch)
             compiled = eval_e2e.compile_model(package, scratch / "compiled")

@@ -32,9 +32,9 @@ from pathlib import Path
 import numpy as np
 
 from corpus import RATE, Item, activity, exists, fingerprint, labelled, read_manifest, write_stream
-from kinetix_ml import datasets as D
-from kinetix_ml.labels import ML_ROOT, NULL_INDEX
-from kinetix_ml.real_datasets import REALDISP_ACTIVITIES, REALDISP_WARM_UP, extra_real_sessions, split_of
+from lift_ml import datasets as D
+from lift_ml.labels import ML_ROOT, NULL_INDEX
+from lift_ml.real_datasets import REALDISP_ACTIVITIES, REALDISP_WARM_UP, extra_real_sessions, split_of
 from strict_suite import strict_items
 
 STREAMS = Path(__file__).resolve().parent / "streams"

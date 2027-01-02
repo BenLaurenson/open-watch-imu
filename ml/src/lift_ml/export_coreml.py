@@ -1,6 +1,6 @@
 """Converts a checkpoint to the Core ML package the watch loads, then checks it against PyTorch.
 
-uv run python -m kinetix_ml.export_coreml
+uv run python -m lift_ml.export_coreml
 
 Weights are stored as 16-bit floats and the arithmetic is 32-bit. With 16-bit arithmetic, rounding builds up
 over some twenty layers until class logits are about 0.03 away from PyTorch's. This way they stay within
@@ -38,7 +38,7 @@ TOLERANCE = 1e-2
 HALF_PRECISION_MIN_SIZE = 1024
 
 
-@register_pass(namespace="kinetix")
+@register_pass(namespace="lift")
 class store_weights_as_fp16(AbstractGraphPass):  # noqa: N801, the pass is looked up by this name
     """Replaces large Float32 constants with Float16 ones that are widened when the model loads."""
 
@@ -63,7 +63,7 @@ def convert(model: ExerciseEncoder, trained_on: str = "unknown") -> ct.models.ML
     model = model.cpu().eval()
     traced = torch.jit.trace(model, torch.zeros(shape))
     passes = ct.PassPipeline.DEFAULT
-    passes.append_pass("kinetix::store_weights_as_fp16")
+    passes.append_pass("lift::store_weights_as_fp16")
     converted = ct.convert(
         traced,
         inputs=[ct.TensorType(name=name, shape=shape, dtype=np.float32)],
@@ -74,7 +74,7 @@ def convert(model: ExerciseEncoder, trained_on: str = "unknown") -> ct.models.ML
         minimum_deployment_target=ct.target.watchOS10,
     )
     converted.short_description = "Recognises gym exercises from 2.56 s of 50 Hz wrist motion."
-    converted.author = "Kinetix"
+    converted.author = "Lift"
     converted.user_defined_metadata["trained_on"] = trained_on
     converted.input_description[name] = (
         "ax, ay, az (g), gx, gy, gz (rad/s), grav_x, grav_y, grav_z (g) in the canonical wrist frame, oldest first"

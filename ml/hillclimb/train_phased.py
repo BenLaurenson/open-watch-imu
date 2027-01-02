@@ -37,12 +37,12 @@ from sklearn.metrics import roc_auc_score
 from torch import Tensor
 from torch.nn import functional as F
 
-from kinetix_ml.datasets import RECOFIT_ROLL_DEG, WINDOW, AugmentConfig
-from kinetix_ml.labels import NULL_INDEX, UNKNOWN_EXERCISE
-from kinetix_ml.model import parameter_count
-from kinetix_ml.train import default_device, load_checkpoint, save_checkpoint
+from lift_ml.datasets import RECOFIT_ROLL_DEG, WINDOW, AugmentConfig
+from lift_ml.labels import NULL_INDEX, UNKNOWN_EXERCISE
+from lift_ml.model import parameter_count
+from lift_ml.train import default_device, load_checkpoint, save_checkpoint
 
-CACHE = Path("/tmp/kinetix-phased")
+CACHE = Path("/tmp/lift-phased")
 RECOFIT = b2.SOURCES.index("recofit")
 
 # MARK: Corpus
@@ -182,7 +182,7 @@ class Examiner:
 
     def phased(self, look: dc.Look, probability: np.ndarray, active: np.ndarray) -> dict[str, float]:
         null = probability[:, NULL_INDEX]
-        # What the detector still believes when the model hesitates (`KinetixReplay --doubt 2`).
+        # What the detector still believes when the model hesitates (`LiftReplay --doubt 2`).
         firm = (active >= 0.88) & (null < 0.05)
         rest = self.stretch | self.others
         lifts = np.r_[np.ones(self.early.sum()), np.zeros(rest.sum())]
@@ -370,7 +370,7 @@ def told_only(corpus: dc.Corpus) -> np.ndarray:
 
 def grown(student: torch.nn.Module, kwargs: dict) -> tuple[torch.nn.Module, dict]:
     """The same conformer with one more block, a copy of the last one that starts out hardly doing anything."""
-    from kinetix_ml.architectures import build_architecture
+    from lift_ml.architectures import build_architecture
 
     kwargs = kwargs | {"blocks": len(student.blocks) + 1}
     larger = build_architecture("conv_conformer", **kwargs)

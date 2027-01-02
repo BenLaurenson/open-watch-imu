@@ -13,9 +13,9 @@ import pytest
 from scipy.ndimage import gaussian_filter1d
 from scipy.signal import find_peaks
 
-from kinetix_ml import real_datasets as real
-from kinetix_ml.datasets import RECOFIT_EXERCISES, STANDARD_GRAVITY, WindowSet, split_by_group
-from kinetix_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, UNKNOWN_EXERCISE
+from lift_ml import real_datasets as real
+from lift_ml.datasets import RECOFIT_EXERCISES, STANDARD_GRAVITY, WindowSet, split_by_group
+from lift_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, UNKNOWN_EXERCISE
 
 sys.path.insert(0, str(ML_ROOT / "hillclimb"))
 

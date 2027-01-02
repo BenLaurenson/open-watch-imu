@@ -51,16 +51,16 @@ import train_b2_conformer as b2
 import train_b3_dual_branch as b3
 from corpus import RATE, read_items, read_manifest
 from gpu_lock import mps_training_lock
-from kinetix_ml import synthetic_bootstrap as sim
-from kinetix_ml.datasets import RECOFIT_ROLL_DEG, WINDOW, AugmentConfig, Recording, load_recofit
-from kinetix_ml.labels import ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
-from kinetix_ml.metrics import softmax
-from kinetix_ml.model import EncoderOutput, parameter_count
-from kinetix_ml.train import default_device, load_checkpoint, save_checkpoint
+from lift_ml import synthetic_bootstrap as sim
+from lift_ml.datasets import RECOFIT_ROLL_DEG, WINDOW, AugmentConfig, Recording, load_recofit
+from lift_ml.labels import ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
+from lift_ml.metrics import softmax
+from lift_ml.model import EncoderOutput, parameter_count
+from lift_ml.train import default_device, load_checkpoint, save_checkpoint
 
 HERE = Path(__file__).resolve().parent
 CANDIDATES = HERE / "candidates"
-CACHE = Path("/tmp/kinetix-phasec")
+CACHE = Path("/tmp/lift-phasec")
 SEED = b2.SEED
 
 PLANTED = tuple(index_of(s) for s in ("push-up", "pull-up", "tricep-dip"))
@@ -259,7 +259,7 @@ class Corpus(b2.Bank):
 
 def build_split(split: str) -> Corpus:
     """Training or validation people of every source. The rules of who is who are the ones the benchmark uses."""
-    from kinetix_ml.real_datasets import load_all_extra_real
+    from lift_ml.real_datasets import load_all_extra_real
 
     if split not in ("train", "val"):
         raise ValueError("the test people stay unseen")

@@ -1,7 +1,7 @@
 import Foundation
 
 /// Compact JSON helper matching the watch/phone wire format.
-public enum KinetixJSON {
+public enum LiftJSON {
     public static func encode<T: Encodable>(_ value: T) throws -> Data {
         try JSONEncoder().encode(value)
     }

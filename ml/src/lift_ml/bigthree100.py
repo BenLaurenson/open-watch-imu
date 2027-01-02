@@ -1,7 +1,7 @@
 """BigThree100: 101 people who squat, bench and deadlift with an Apple Watch on the right wrist. PRIVATE USE ONLY.
 
-    uv run python -I -m kinetix_ml.bigthree100            # converts the CSV files once, to 50 Hz, about a minute
-    uv run python -I -m kinetix_ml.bigthree100 --summary  # who is where, and how many sets of what
+    uv run python -I -m lift_ml.bigthree100            # converts the CSV files once, to 50 Hz, about a minute
+    uv run python -I -m lift_ml.bigthree100 --summary  # who is where, and how many sets of what
 
 **Not for commercial use.** The terms on the website and in the codebook: "free to use for non-commercial research and
 private purposes. Commercial use is not permitted without prior written permission." A model that learned from these

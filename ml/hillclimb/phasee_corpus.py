@@ -27,10 +27,10 @@ import train_b3_dual_branch as b3
 from corpus import RATE
 from train_phased import merged
 
-from kinetix_ml.datasets import WINDOW, Recording
-from kinetix_ml.labels import NULL_INDEX
+from lift_ml.datasets import WINDOW, Recording
+from lift_ml.labels import NULL_INDEX
 
-CACHE = Path("/tmp/kinetix-phasee")
+CACHE = Path("/tmp/lift-phasee")
 SPLITS = ("train", "val")
 # How many of each simulated recording there are in training. Validation has a tenth, from other random numbers.
 COUNTS = {"pendulum": 1600, "runners": 900, "extremes": 3000, "drills": 4200, "short": 4000, "unracking": 900,
@@ -54,7 +54,7 @@ def synthetic(split: str) -> Made:
 
 
 def everyday(split: str) -> Made:
-    from kinetix_ml.real_datasets import load_all_extra_real
+    from lift_ml.real_datasets import load_all_extra_real
 
     found = load_all_extra_real(b2.PUBLIC, split=split)
     return found, [r.source for r in found]

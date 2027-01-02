@@ -67,13 +67,13 @@ from gpu_lock import mps_training_lock
 from sklearn.metrics import roc_auc_score
 from torch import Tensor
 
-from kinetix_ml import benchmark
-from kinetix_ml.architectures import build_architecture
-from kinetix_ml.architectures.phasef import fronted, grown
-from kinetix_ml.datasets import RECOFIT_ROLL_DEG, AugmentConfig, rotate_channels, rotation_matrices
-from kinetix_ml.labels import NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
-from kinetix_ml.model import parameter_count
-from kinetix_ml.train import default_device, load_checkpoint, save_checkpoint
+from lift_ml import benchmark
+from lift_ml.architectures import build_architecture
+from lift_ml.architectures.phasef import fronted, grown
+from lift_ml.datasets import RECOFIT_ROLL_DEG, AugmentConfig, rotate_channels, rotation_matrices
+from lift_ml.labels import NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
+from lift_ml.model import parameter_count
+from lift_ml.train import default_device, load_checkpoint, save_checkpoint
 
 PULL_UP = index_of("pull-up")
 

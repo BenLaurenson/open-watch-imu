@@ -128,7 +128,7 @@ public final class CoreMLInferenceBackend: ExerciseInferenceBackend {
 
 /// Picks the backend for this device.
 public enum ExerciseInference {
-    private static let log = Logger(subsystem: "com.kinetix.strength", category: "motion")
+    private static let log = Logger(subsystem: "com.lift.strength", category: "motion")
 
     /// The Core ML model when the app ships one that loads, otherwise the heuristic backend.
     public static func makeBackend(bundle: Bundle = .main) -> any ExerciseInferenceBackend {

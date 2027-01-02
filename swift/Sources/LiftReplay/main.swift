@@ -4,22 +4,22 @@ import OpenWatchIMU
 
 // Streams recordings through the live MotionDetectionPipeline, the way the watch does, and writes what it reports.
 //
-//   KinetixReplay --model M.mlmodelc --labels class_labels.json --stream dir/mmfit --out mmfit.jsonl
-//   KinetixReplay --model M.mlmodelc --labels class_labels.json --stream dir/short --out short.jsonl --doubt 2
-//   KinetixReplay --model M.mlmodelc --labels class_labels.json --stream dir/bigthree100_val --out val.jsonl --effort yes
-//   KinetixReplay --model M.mlmodelc --labels class_labels.json --bench-latency [--stream dir/strict]
+//   LiftReplay --model M.mlmodelc --labels class_labels.json --stream dir/mmfit --out mmfit.jsonl
+//   LiftReplay --model M.mlmodelc --labels class_labels.json --stream dir/short --out short.jsonl --doubt 2
+//   LiftReplay --model M.mlmodelc --labels class_labels.json --stream dir/bigthree100_val --out val.jsonl --effort yes
+//   LiftReplay --model M.mlmodelc --labels class_labels.json --bench-latency [--stream dir/strict]
 //
 // `<prefix>.f32` holds little-endian Float32 samples, nine channels each, at 50 Hz. `<prefix>.json` lists the
 // recordings in it. Offsets count Float32 values, not samples. Times are in seconds from the start of a recording.
 
 let usage = """
-usage: KinetixReplay --model <.mlmodelc> --labels <class_labels.json> --stream <prefix> --out <out.jsonl>
+usage: LiftReplay --model <.mlmodelc> --labels <class_labels.json> --stream <prefix> --out <out.jsonl>
                      [--chunk 50] [--jobs N] [--filter <regex>] [--doubt <logits>] [--effort yes]
-       KinetixReplay --model <.mlmodelc> --labels <class_labels.json> --bench-latency [N] [--stream <prefix>]
+       LiftReplay --model <.mlmodelc> --labels <class_labels.json> --bench-latency [N] [--stream <prefix>]
 """
 
 func fail(_ message: String) -> Never {
-    FileHandle.standardError.write(Data("KinetixReplay: \(message)\n".utf8))
+    FileHandle.standardError.write(Data("LiftReplay: \(message)\n".utf8))
     exit(1)
 }
 

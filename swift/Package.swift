@@ -6,14 +6,14 @@ let package = Package(
     platforms: [.iOS(.v18), .watchOS(.v10), .macOS(.v15)],
     products: [
         .library(name: "OpenWatchIMU", targets: ["OpenWatchIMU"]),
-        .executable(name: "KinetixReplay", targets: ["KinetixReplay"]),
+        .executable(name: "LiftReplay", targets: ["LiftReplay"]),
     ],
     targets: [
         .target(
             name: "OpenWatchIMU"
         ),
         .executableTarget(
-            name: "KinetixReplay",
+            name: "LiftReplay",
             dependencies: ["OpenWatchIMU"]
         ),
         .testTarget(

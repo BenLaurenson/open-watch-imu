@@ -41,7 +41,7 @@ class Episode:
 
 @dataclass
 class Recorded:
-    """What a Kinetix Watch would have saved."""
+    """What a Lift Watch would have saved."""
 
     channels: np.ndarray  # [T, 9] at 50 Hz in the canonical frame
     name: str

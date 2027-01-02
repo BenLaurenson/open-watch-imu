@@ -93,13 +93,13 @@ struct HeadphoneSampleTests {
             meanConcentricVelocityMps: 0.415, velocityLossPercent: 21.5, headPosture: .upright, repCount: 12,
             isHeadTurnArtifact: false, repDisplacementMeters: 0.441
         )
-        let data = try KinetixJSON.encode(summary)
+        let data = try LiftJSON.encode(summary)
         #expect(data.count <= 150)
-        #expect(try KinetixJSON.decode(HeadphoneMotionSummary.self, from: data) == summary)
-        let bare = try KinetixJSON.decode(HeadphoneMotionSummary.self, from: Data(#"{"t":800000000}"#.utf8))
+        #expect(try LiftJSON.decode(HeadphoneMotionSummary.self, from: data) == summary)
+        let bare = try LiftJSON.decode(HeadphoneMotionSummary.self, from: Data(#"{"t":800000000}"#.utf8))
         #expect(bare == HeadphoneMotionSummary(timestamp: now, isConnected: false))
         let sample = sample(acceleration: [0.1, 0.2, 0.3])
-        #expect(try KinetixJSON.decode(HeadphoneMotionSample.self, from: KinetixJSON.encode(sample)) == sample)
+        #expect(try LiftJSON.decode(HeadphoneMotionSample.self, from: LiftJSON.encode(sample)) == sample)
     }
 }
 
@@ -656,9 +656,9 @@ struct HeadphoneMotionHistoryTests {
 struct HeadphoneSettingsTests {
     @Test("Settings from before this version turn it on, and the choice survives")
     func config() throws {
-        let old = try KinetixJSON.decode(AutoDetectionConfig.self, from: Data(#"{"minimumRepThreshold":5}"#.utf8))
+        let old = try LiftJSON.decode(AutoDetectionConfig.self, from: Data(#"{"minimumRepThreshold":5}"#.utf8))
         #expect(old.airPodsMotionFusionEnabled && old == AutoDetectionConfig(minimumRepThreshold: 5))
         let off = AutoDetectionConfig(airPodsMotionFusionEnabled: false)
-        #expect(try !KinetixJSON.decode(AutoDetectionConfig.self, from: KinetixJSON.encode(off)).airPodsMotionFusionEnabled)
+        #expect(try !LiftJSON.decode(AutoDetectionConfig.self, from: LiftJSON.encode(off)).airPodsMotionFusionEnabled)
     }
 }

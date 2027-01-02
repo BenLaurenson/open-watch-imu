@@ -11,12 +11,12 @@ import pytest
 import torch
 from scipy.ndimage import uniform_filter1d
 
-from kinetix_ml.architectures import build_architecture
-from kinetix_ml.architectures.phasef import Stance, fronted, grown
-from kinetix_ml.datasets import WINDOW
-from kinetix_ml.labels import NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
-from kinetix_ml.model import EMBEDDING_DIM
-from kinetix_ml.train import save_checkpoint
+from lift_ml.architectures import build_architecture
+from lift_ml.architectures.phasef import Stance, fronted, grown
+from lift_ml.datasets import WINDOW
+from lift_ml.labels import NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
+from lift_ml.model import EMBEDDING_DIM
+from lift_ml.train import save_checkpoint
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "hillclimb"))
 import phasee_corpus  # noqa: E402
@@ -83,7 +83,7 @@ def test_attention_starts_behind_the_champions_convolutions(champion):
 def test_the_watch_can_load_both(arch, tmp_path):
     import coremltools as ct
 
-    from kinetix_ml.export_coreml import TOLERANCE, convert, parity, verify_interface
+    from lift_ml.export_coreml import TOLERANCE, convert, parity, verify_interface
 
     model = build_architecture(arch, **LARGER[arch]).eval()
     path = tmp_path / "Model.mlpackage"

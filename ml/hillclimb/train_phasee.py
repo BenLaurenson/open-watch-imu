@@ -64,9 +64,9 @@ from torch import Tensor
 from torch.nn import functional as F
 from train_phased import REST, beginnings, bridge, doing
 
-from kinetix_ml.architectures import build_architecture
-from kinetix_ml.architectures.phasee import SUCCESSORS, successor
-from kinetix_ml.datasets import (
+from lift_ml.architectures import build_architecture
+from lift_ml.architectures.phasee import SUCCESSORS, successor
+from lift_ml.datasets import (
     CONTEXT,
     MARGIN,
     RECOFIT_ROLL_DEG,
@@ -76,9 +76,9 @@ from kinetix_ml.datasets import (
     rotation_matrices,
     tempo_warp,
 )
-from kinetix_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
-from kinetix_ml.model import parameter_count
-from kinetix_ml.train import default_device, load_checkpoint, save_checkpoint
+from lift_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
+from lift_ml.model import parameter_count
+from lift_ml.train import default_device, load_checkpoint, save_checkpoint
 
 RECOFIT = b2.SOURCES.index("recofit")
 SIMULATED = [b2.SOURCES.index(s) for s in ("synthetic", "vgym")]

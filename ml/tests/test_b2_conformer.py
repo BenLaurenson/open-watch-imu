@@ -11,13 +11,13 @@ import numpy as np
 import pytest
 import torch
 
-from kinetix_ml.architectures import build_architecture
-from kinetix_ml.architectures.conv_conformer import ENRICHED_CHANNELS, ConvConformer, PhysicsFeatures
-from kinetix_ml.datasets import CONTEXT, move_along_forearm, rotate_channels, rotation_matrices
-from kinetix_ml.export_coreml import convert, package_size, parity, verify_interface
-from kinetix_ml.labels import CLASS_LABELS, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
-from kinetix_ml.synthetic_bootstrap import simulate_recordings
-from kinetix_ml.train import load_checkpoint, save_checkpoint
+from lift_ml.architectures import build_architecture
+from lift_ml.architectures.conv_conformer import ENRICHED_CHANNELS, ConvConformer, PhysicsFeatures
+from lift_ml.datasets import CONTEXT, move_along_forearm, rotate_channels, rotation_matrices
+from lift_ml.export_coreml import convert, package_size, parity, verify_interface
+from lift_ml.labels import CLASS_LABELS, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
+from lift_ml.synthetic_bootstrap import simulate_recordings
+from lift_ml.train import load_checkpoint, save_checkpoint
 
 HILLCLIMB = Path(__file__).resolve().parents[1] / "hillclimb"
 CANDIDATE = HILLCLIMB / "candidates/b2_conformer.pt"

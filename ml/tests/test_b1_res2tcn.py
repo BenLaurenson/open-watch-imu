@@ -9,12 +9,12 @@ import numpy as np
 import pytest
 import torch
 
-from kinetix_ml.architectures import ARCHITECTURES, build_architecture, discover_architectures
-from kinetix_ml.architectures.physics_se_res2tcn import PHYSICS_CHANNELS, PhysicsSERes2TCN, PhysicsStem
-from kinetix_ml.datasets import rotate_channels, rotation_matrices
-from kinetix_ml.labels import ML_ROOT, NUM_CLASSES
-from kinetix_ml.model import DEFAULT_MEAN, DEFAULT_STD, EMBEDDING_DIM, parameter_count
-from kinetix_ml.train import load_checkpoint, save_checkpoint
+from lift_ml.architectures import ARCHITECTURES, build_architecture, discover_architectures
+from lift_ml.architectures.physics_se_res2tcn import PHYSICS_CHANNELS, PhysicsSERes2TCN, PhysicsStem
+from lift_ml.datasets import rotate_channels, rotation_matrices
+from lift_ml.labels import ML_ROOT, NUM_CLASSES
+from lift_ml.model import DEFAULT_MEAN, DEFAULT_STD, EMBEDDING_DIM, parameter_count
+from lift_ml.train import load_checkpoint, save_checkpoint
 
 NAME = "physics_se_res2tcn"
 CANDIDATE = ML_ROOT / "hillclimb/candidates/b1_res2tcn.pt"
@@ -129,7 +129,7 @@ def test_checkpoint_round_trip(model, windows, tmp_path: Path):
 
 def _check_package(model: torch.nn.Module, windows: torch.Tensor, folder: Path) -> None:
     ct = pytest.importorskip("coremltools")
-    from kinetix_ml.export_coreml import convert, package_size, parity, verify_interface
+    from lift_ml.export_coreml import convert, package_size, parity, verify_interface
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")

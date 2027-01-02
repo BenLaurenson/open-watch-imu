@@ -12,10 +12,10 @@ import numpy as np
 import pytest
 import torch
 
-from kinetix_ml import synthetic_bootstrap as sim
-from kinetix_ml.architectures import build_architecture
-from kinetix_ml.datasets import CONTEXT, CSV_COLUMNS, WINDOW
-from kinetix_ml.labels import NULL_INDEX, UNKNOWN_EXERCISE, index_of
+from lift_ml import synthetic_bootstrap as sim
+from lift_ml.architectures import build_architecture
+from lift_ml.datasets import CONTEXT, CSV_COLUMNS, WINDOW
+from lift_ml.labels import NULL_INDEX, UNKNOWN_EXERCISE, index_of
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "hillclimb"))
 import finetune_watch as ft  # noqa: E402
@@ -53,8 +53,8 @@ def write(path: Path, rows: list[list[str]], header: tuple[str, ...] = CSV_COLUM
 def folder(tmp_path_factory) -> Path:
     folder = tmp_path_factory.mktemp("watch")
     workout = rows_of([(None, 0), (PULL_UP, 5), (None, 0), ("deleted", 6), (PULL_UP, 4), (BENCH, 8), ("my-own-lift", 6), (None, 0)])
-    write(folder / "kinetix-workout-20261225-101500.csv", workout)
-    write(folder / "kinetix-imu-20261226-090000.csv", rows_of([("push-up", 8)], seed=1))
+    write(folder / "lift-workout-20261225-101500.csv", workout)
+    write(folder / "lift-imu-20261226-090000.csv", rows_of([("push-up", 8)], seed=1))
     return folder
 
 
@@ -67,7 +67,7 @@ def exports(folder) -> ft.Exports:
 
 
 def test_a_workout_and_a_recorded_set_are_both_read(exports):
-    assert exports.files == ["kinetix-imu-20261226-090000.csv", "kinetix-workout-20261225-101500.csv"] and not exports.skipped
+    assert exports.files == ["lift-imu-20261226-090000.csv", "lift-workout-20261225-101500.csv"] and not exports.skipped
     assert exports.sets == {PULL_UP: 2, BENCH: 1, "push-up": 1, "my-own-lift": 1}
     assert exports.unnamed == {"my-own-lift"}
     text = exports.summary()
@@ -106,8 +106,8 @@ def test_windows_cross_the_edge_of_a_set(exports):
 
 def test_what_cannot_be_read_is_left_out_with_a_reason(tmp_path):
     good = rows_of([(BENCH, 6)])
-    write(tmp_path / "kinetix-workout-a.csv", good)
-    write(tmp_path / "kinetix-workout-b.csv", good)
+    write(tmp_path / "lift-workout-a.csv", good)
+    write(tmp_path / "lift-workout-b.csv", good)
     (tmp_path / "empty.csv").write_text("")
     write(tmp_path / "header-only.csv", [])
     write(tmp_path / "other.csv", [["1", "2"]], ("steps", "calories"))
@@ -117,16 +117,16 @@ def test_what_cannot_be_read_is_left_out_with_a_reason(tmp_path):
     write(tmp_path / "slow.csv", [[f"{0.2 * i}", *r[1:]] for i, r in enumerate(good)])
     (tmp_path / "binary.csv").write_bytes(b"\xff\xfe\x00\x01" * 50)
     found = ft.read_exports(tmp_path)
-    assert found.files == ["kinetix-workout-a.csv"]
+    assert found.files == ["lift-workout-a.csv"]
     reasons = found.skipped
-    assert len(reasons) == 9 and "the same as kinetix-workout-a.csv" in reasons["kinetix-workout-b.csv"]
+    assert len(reasons) == 9 and "the same as lift-workout-a.csv" in reasons["lift-workout-b.csv"]
     for name, words in {"empty": "empty", "header-only": "no samples", "other": "columns are missing", "text": "damaged",
                         "short": "only 100 samples", "metres": "gravity", "slow": "samples a second", "binary": "not a readable"}.items():  # fmt: skip
         assert words in reasons[f"{name}.csv"], (name, reasons[f"{name}.csv"])
 
 
 def test_a_line_that_broke_off_costs_only_itself(tmp_path):
-    path = write(tmp_path / "kinetix-workout.csv", rows_of([(None, 0), (BENCH, 6)]))
+    path = write(tmp_path / "lift-workout.csv", rows_of([(None, 0), (BENCH, 6)]))
     whole = ft.read_workout(path)
     text = path.read_text().rstrip("\n")
     path.write_text(text[: text.rindex("\n") + 12])
@@ -138,7 +138,7 @@ def test_a_sensor_gap_divides_a_recording_but_not_the_count(tmp_path):
     rows = rows_of([(BENCH, 10)])
     middle = len(rows) // 2
     late = [[f"{float(r[0]) + 3:.4f}", *r[1:]] for r in rows[middle:]]
-    write(tmp_path / "kinetix-workout.csv", rows[:middle] + late)
+    write(tmp_path / "lift-workout.csv", rows[:middle] + late)
     found = ft.read_exports(tmp_path)
     assert len(found.items) == 2 and found.sets == {BENCH: 1}
 
@@ -265,7 +265,7 @@ def test_installing_keeps_the_model_it_replaces(tmp_path):
 
 
 def test_a_dry_run_reads_learns_and_saves_nothing(folder, replay, base, tmp_path, monkeypatch, capsys):
-    from kinetix_ml.train import save_checkpoint
+    from lift_ml.train import save_checkpoint
 
     checkpoint = tmp_path / "base.pt"
     save_checkpoint(checkpoint, base, {"seed": 0, "mmfit": None}, {}, arch="conv_conformer")

@@ -11,13 +11,13 @@ import pytest
 import torch
 from scipy.ndimage import uniform_filter1d
 
-from kinetix_ml import synthetic_bootstrap as sim
-from kinetix_ml.architectures import build_architecture
-from kinetix_ml.architectures.phasee import SUCCESSORS, LoadedArm, successor
-from kinetix_ml.datasets import MARGIN, WINDOW, rotate_channels
-from kinetix_ml.labels import NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
-from kinetix_ml.model import EMBEDDING_DIM
-from kinetix_ml.train import save_checkpoint
+from lift_ml import synthetic_bootstrap as sim
+from lift_ml.architectures import build_architecture
+from lift_ml.architectures.phasee import SUCCESSORS, LoadedArm, successor
+from lift_ml.datasets import MARGIN, WINDOW, rotate_channels
+from lift_ml.labels import NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
+from lift_ml.model import EMBEDDING_DIM
+from lift_ml.train import save_checkpoint
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "hillclimb"))
 import phasee_corpus  # noqa: E402
@@ -74,7 +74,7 @@ def test_one_more_block_changes_little_at_first():
 def test_the_watch_can_load_every_family(arch, tmp_path):
     import coremltools as ct
 
-    from kinetix_ml.export_coreml import TOLERANCE, convert, parity, verify_interface
+    from lift_ml.export_coreml import TOLERANCE, convert, parity, verify_interface
 
     model = build_architecture(SUCCESSORS[arch], **SMALL[arch]).eval()
     path = tmp_path / "Model.mlpackage"

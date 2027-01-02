@@ -1,4 +1,4 @@
-"""BigThree100 as replay streams for the detector. Private, non-commercial use only, see `kinetix_ml/bigthree100.py`.
+"""BigThree100 as replay streams for the detector. Private, non-commercial use only, see `lift_ml/bigthree100.py`.
 
     uv run python hillclimb/phaseg_streams.py              # validation people
     uv run python hillclimb/phaseg_streams.py --test       # the 18 blind people. Once, for a model that is locked
@@ -24,8 +24,8 @@ from corpus import RATE, Item, activity, exists, labelled, read_items, write_str
 from phased_curriculum import reach
 from phasee_curriculum import still
 
-from kinetix_ml import bigthree100
-from kinetix_ml.labels import ML_ROOT
+from lift_ml import bigthree100
+from lift_ml.labels import ML_ROOT
 
 STREAMS = ML_ROOT / "data/private_noncommercial/bigthree100_streams"
 LIFE = Path(__file__).resolve().parent / "streams/openreal_val"

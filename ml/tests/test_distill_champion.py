@@ -13,13 +13,13 @@ import pytest
 import torch
 from torch.nn import functional as F
 
-from kinetix_ml import export_coreml
-from kinetix_ml.architectures import build_architecture
-from kinetix_ml.datasets import WINDOW
-from kinetix_ml.labels import CLASS_LABELS, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, WATCH_RESOURCES, index_of
-from kinetix_ml.model import EMBEDDING_DIM
-from kinetix_ml.synthetic_bootstrap import simulate_recordings
-from kinetix_ml.train import DEFAULT_CHECKPOINT, load_checkpoint
+from lift_ml import export_coreml
+from lift_ml.architectures import build_architecture
+from lift_ml.datasets import WINDOW
+from lift_ml.labels import CLASS_LABELS, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, WATCH_RESOURCES, index_of
+from lift_ml.model import EMBEDDING_DIM
+from lift_ml.synthetic_bootstrap import simulate_recordings
+from lift_ml.train import DEFAULT_CHECKPOINT, load_checkpoint
 
 HILLCLIMB = Path(__file__).resolve().parents[1] / "hillclimb"
 CHAMPION = HILLCLIMB / "candidates/phasee_champion.pt"

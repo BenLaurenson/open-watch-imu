@@ -34,12 +34,12 @@ import numpy as np
 
 import scoring
 from corpus import RATE, Item, activity, exists, fingerprint, labelled, read_items, read_manifest
-from kinetix_ml import benchmark
-from kinetix_ml.datasets import WINDOW, Recording, WindowSet, build_windows
-from kinetix_ml.evaluate import few_shot
-from kinetix_ml.labels import ML_ROOT, NULL_INDEX, REPO_ROOT, WATCH_RESOURCES, index_of, write_labels
-from kinetix_ml.metrics import predict, score
-from kinetix_ml.train import DEFAULT_CHECKPOINT, default_device, load_checkpoint
+from lift_ml import benchmark
+from lift_ml.datasets import WINDOW, Recording, WindowSet, build_windows
+from lift_ml.evaluate import few_shot
+from lift_ml.labels import ML_ROOT, NULL_INDEX, REPO_ROOT, WATCH_RESOURCES, index_of, write_labels
+from lift_ml.metrics import predict, score
+from lift_ml.train import DEFAULT_CHECKPOINT, default_device, load_checkpoint
 from prepare_streams import SPLIT_SEED, STREAMS, build, builders
 from strict_suite import (
     BARS,
@@ -103,18 +103,18 @@ def scratch_path(shared_core: Path, kind: str) -> Path:
 
 
 def build_replay(shared_core: Path, into: Path) -> Path:
-    """Builds KinetixReplay against this SharedCore and copies it out, so a later build cannot change this run."""
+    """Builds LiftReplay against this SharedCore and copies it out, so a later build cannot change this run."""
     scratch = scratch_path(shared_core, "replay")
-    env = os.environ | {"KINETIX_SHAREDCORE": str(shared_core)}
+    env = os.environ | {"LIFT_SHAREDCORE": str(shared_core)}
     options = ["-c", "release", "--package-path", REPLAY, "--scratch-path", scratch, "--manifest-cache", "none"]
     with locked(scratch.with_suffix(".lock")):
-        run(["swift", "build", *options], "Building KinetixReplay", env)
-        products = Path(run(["swift", "build", *options, "--show-bin-path"], "Finding KinetixReplay", env).strip())
+        run(["swift", "build", *options], "Building LiftReplay", env)
+        products = Path(run(["swift", "build", *options, "--show-bin-path"], "Finding LiftReplay", env).strip())
         into.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(products / "KinetixReplay", into)
+        shutil.copy2(products / "LiftReplay", into)
         for bundle in products.glob("*.bundle"):
             shutil.copytree(bundle, into / bundle.name, dirs_exist_ok=True)
-    return into / "KinetixReplay"
+    return into / "LiftReplay"
 
 
 def test_shared_core(shared_core: Path) -> tuple[bool, str]:
@@ -160,7 +160,7 @@ def package_model(argument: str, model, checkpoint: dict, scratch: Path) -> tupl
         copy = scratch / package.name
         shutil.copytree(package, copy)
         return copy, labels if labels.exists() else WATCH_RESOURCES / "class_labels.json"
-    from kinetix_ml.export_coreml import MODEL_NAME, convert, describe_data
+    from lift_ml.export_coreml import MODEL_NAME, convert, describe_data
 
     package, labels = scratch / MODEL_NAME, scratch / "class_labels.json"
     convert(model, describe_data(checkpoint["data"])).save(str(package))
@@ -178,7 +178,7 @@ def compare_with_pytorch(model, package: Path, windows: np.ndarray) -> tuple[dic
     """The largest difference of each output, and what is wrong with the interface if anything is."""
     import coremltools as ct
 
-    from kinetix_ml.export_coreml import parity, verify_interface
+    from lift_ml.export_coreml import parity, verify_interface
 
     converted = ct.models.MLModel(str(package))
     try:
@@ -247,7 +247,7 @@ def few_shot_trials(prefix: Path) -> int:
 # must not be logged, one or two reps and swinging from the bar. `short_real` cuts the long sets of RecoFit's validation
 # people down to 3 to 6 reps. No test person is in either, so full runs may show them too.
 
-# Logits taken off the model's activity, as KinetixReplay does with --doubt. A stranger's form looks like that to it.
+# Logits taken off the model's activity, as LiftReplay does with --doubt. A stranger's form looks like that to it.
 DOUBT = 2.0
 
 SHORT_REPS = (3, 4, 5)
@@ -569,7 +569,7 @@ def _gates(r: dict) -> str:
 
 def page(runs: list[dict]) -> str:
     parts = [
-        "# Kinetix hillclimb leaderboard",
+        "# Lift hillclimb leaderboard",
         "",
         "Written by `eval_e2e.py`. Do not edit by hand. What the columns mean is in [README.md](README.md).",
         "",
@@ -694,7 +694,7 @@ def evaluate(args: argparse.Namespace) -> dict:
 
     model, checkpoint = load_checkpoint(args.checkpoint)
     out.mkdir(parents=True)
-    with tempfile.TemporaryDirectory(prefix="kinetix-eval-") as folder:
+    with tempfile.TemporaryDirectory(prefix="lift-eval-") as folder:
         scratch = Path(folder)
         package, labels = package_model(args.mlpackage, model, checkpoint, scratch)
         megabytes = sum(f.stat().st_size for f in package.rglob("*") if f.is_file()) / 1e6

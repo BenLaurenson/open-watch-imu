@@ -21,7 +21,7 @@ import phasef_curriculum as curriculum
 import torch
 from corpus import RATE
 
-from kinetix_ml.labels import NULL_INDEX
+from lift_ml.labels import NULL_INDEX
 
 COUNTS = {"strict": 3600, "hangs": 2600, "heavy": 5200, "setups": 1600}
 MAKERS: dict[str, Callable] = {

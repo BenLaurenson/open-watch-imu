@@ -1,6 +1,6 @@
 """Trains the encoder on simulated lifters plus whatever real data is passed in.
 
-uv run python -m kinetix_ml.train --recofit data/public/recofit --watch data/watch
+uv run python -m lift_ml.train --recofit data/public/recofit --watch data/watch
 """
 
 from __future__ import annotations
@@ -292,7 +292,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--recofit", help="exercise_data.50.0000_singleonly.mat, or its folder")
     parser.add_argument("--mmfit", help="mm-fit.zip, or its folder. Read the licence note in README.md first")
-    parser.add_argument("--watch", help="folder of Kinetix Watch CSV exports")
+    parser.add_argument("--watch", help="folder of Lift Watch CSV exports")
     parser.add_argument("--lifters", type=int, default=DataConfig.lifters, help="simulated lifters")
     parser.add_argument("--steps", type=int, default=10_000)
     parser.add_argument("--batch", type=int, default=512)

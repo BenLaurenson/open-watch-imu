@@ -11,9 +11,9 @@ import numpy as np
 import pytest
 from scipy.ndimage import gaussian_filter1d
 
-from kinetix_ml import bigthree100 as b
-from kinetix_ml import real_datasets as real
-from kinetix_ml.labels import ML_ROOT, NULL_INDEX, UNKNOWN_EXERCISE, index_of
+from lift_ml import bigthree100 as b
+from lift_ml import real_datasets as real
+from lift_ml.labels import ML_ROOT, NULL_INDEX, UNKNOWN_EXERCISE, index_of
 
 sys.path.insert(0, str(ML_ROOT / "hillclimb"))
 

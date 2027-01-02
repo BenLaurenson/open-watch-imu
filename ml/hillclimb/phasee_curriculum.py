@@ -28,9 +28,9 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.signal import butter, sosfiltfilt
 from scipy.spatial.transform import Rotation
 
-from kinetix_ml import synthetic_bootstrap as sim
-from kinetix_ml.datasets import Recording
-from kinetix_ml.labels import CLASS_LABELS, NULL_INDEX, UNKNOWN_EXERCISE, index_of
+from lift_ml import synthetic_bootstrap as sim
+from lift_ml.datasets import Recording
+from lift_ml.labels import CLASS_LABELS, NULL_INDEX, UNKNOWN_EXERCISE, index_of
 
 RATE = 50
 G = 9.80665

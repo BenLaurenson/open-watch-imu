@@ -204,7 +204,7 @@ def _summarise(entries: list[dict], seconds: float, workers: int, redrawn: int) 
 def _read_index(cache_dir: Path) -> dict:
     path = Path(cache_dir) / INDEX
     if not path.exists():
-        raise FileNotFoundError(f"{path} is missing. Run `uv run python -m kinetix_ml.virtual_gym` first")
+        raise FileNotFoundError(f"{path} is missing. Run `uv run python -m lift_ml.virtual_gym` first")
     index = json.loads(path.read_text())
     if index["version"] != VERSION:
         raise ValueError(

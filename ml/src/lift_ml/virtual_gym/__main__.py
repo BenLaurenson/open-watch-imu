@@ -1,4 +1,4 @@
-"""`uv run python -m kinetix_ml.virtual_gym`: fills the cache and writes the replay streams."""
+"""`uv run python -m lift_ml.virtual_gym`: fills the cache and writes the replay streams."""
 
 from __future__ import annotations
 

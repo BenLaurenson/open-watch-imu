@@ -30,15 +30,15 @@ import scoring
 from corpus import exists, read_manifest, write_stream
 from scipy.stats import pearsonr, spearmanr
 
-from kinetix_ml import bigthree100
-from kinetix_ml.train import load_checkpoint
+from lift_ml import bigthree100
+from lift_ml.train import load_checkpoint
 
 MOST = 6.0
 # Swift leaves out what it could not measure.
 MAYBE = ("rir", "rirConfidence", "rirWithName", "rirWithNameConfidence", "suggestedRPE", "basis", "velocityLoss", "durationGrowth", "angularSpeedLoss",
          "pauseGrowth", "grinder", "sticking", "tremor", "gradual", "slowOnPurpose", "fixedHand")  # fmt: skip
 USABLE = 0.4  # `SetSnapshot.usableRIRConfidence`
-WORK = Path("/tmp/kinetix-phaseg")
+WORK = Path("/tmp/lift-phaseg")
 
 
 def stream_of(split: str) -> Path:
@@ -54,7 +54,7 @@ def measure(checkpoint: Path, split: str, shared_core: Path, jobs: int = 3) -> l
     """One row for every set that was found: what the trainers said and what the watch would have said."""
     prefix, truth = stream_of(split), {s.name: s for s in bigthree100.load_sets(split)}
     model, data = load_checkpoint(checkpoint)
-    with tempfile.TemporaryDirectory(prefix="kinetix-phaseg-") as folder:
+    with tempfile.TemporaryDirectory(prefix="lift-phaseg-") as folder:
         scratch = Path(folder)
         replay = eval_e2e.build_replay(shared_core.resolve(), scratch / "bin")
         package, labels = eval_e2e.package_model("auto", model, data, scratch)

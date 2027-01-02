@@ -80,7 +80,7 @@ class Session:
 
 
 class DatasetTermsError(RuntimeError):
-    """The dataset's terms do not allow what Kinetix would do with it."""
+    """The dataset's terms do not allow what Lift would do with it."""
 
 
 class DatasetSignalError(RuntimeError):
@@ -655,7 +655,7 @@ def load_bigthree100(public_dir: Path, split: str | None = "train", allow_noncom
 
     Args:
         allow_noncommercial: Whoever sets this says that nobody will sell what comes out, and that includes every model
-            trained on it. Nothing in Kinetix sets it by default, and `load_all_lifting` never does.
+            trained on it. Nothing in Lift sets it by default, and `load_all_lifting` never does.
     """
     if not allow_noncommercial:
         raise DatasetTermsError("BigThree100 may not be used here: its terms forbid commercial use without permission.")
@@ -694,7 +694,7 @@ LIFTING_AUDIT: dict[str, dict[str, object]] = {
     "bigthree100": {
         "used": False,
         "why": "Terms of use and codebook allow non-commercial use only. Not CC BY 4.0.",
-        "private_use": "Since 2026-12-27 a private, non-commercial model trains on it (kinetix_ml/bigthree100.py, Phase G). "
+        "private_use": "Since 2026-12-27 a private, non-commercial model trains on it (lift_ml/bigthree100.py, Phase G). "
         "No model that did may be sold or shipped to customers.",
         "url": "https://digital-media-lab.uni-bremen.de/BigThree100/",
         "archive": "https://digital-media-lab.uni-bremen.de/BigThree100/data/full-dataset.zip (26.6 GB)",

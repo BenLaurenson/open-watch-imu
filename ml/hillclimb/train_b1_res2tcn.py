@@ -36,8 +36,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from gpu_lock import mps_training_lock  # noqa: E402
-from kinetix_ml.architectures import build_architecture  # noqa: E402
-from kinetix_ml.datasets import (  # noqa: E402
+from lift_ml.architectures import build_architecture  # noqa: E402
+from lift_ml.datasets import (  # noqa: E402
     CONTEXT,
     HOP,
     MARGIN,
@@ -50,12 +50,12 @@ from kinetix_ml.datasets import (  # noqa: E402
     load_recofit,
     split_by_group,
 )
-from kinetix_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of  # noqa: E402
-from kinetix_ml.model import parameter_count  # noqa: E402
-from kinetix_ml.real_datasets import load_all_extra_real, split_of  # noqa: E402
-from kinetix_ml.synthetic_bootstrap import HOLD_SPELLS, HOLDS, NULL_ACTIVITIES, simulate_recordings  # noqa: E402
-from kinetix_ml.train import default_device, load_checkpoint, save_checkpoint, supervised_contrastive_loss  # noqa: E402
-from kinetix_ml.virtual_gym import load_virtual_gym_recordings  # noqa: E402
+from lift_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of  # noqa: E402
+from lift_ml.model import parameter_count  # noqa: E402
+from lift_ml.real_datasets import load_all_extra_real, split_of  # noqa: E402
+from lift_ml.synthetic_bootstrap import HOLD_SPELLS, HOLDS, NULL_ACTIVITIES, simulate_recordings  # noqa: E402
+from lift_ml.train import default_device, load_checkpoint, save_checkpoint, supervised_contrastive_loss  # noqa: E402
+from lift_ml.virtual_gym import load_virtual_gym_recordings  # noqa: E402
 
 ARCH = "physics_se_res2tcn"
 SEED = 0  # RecoFit's held-out people depend on it. See eval_e2e.training_leaks.

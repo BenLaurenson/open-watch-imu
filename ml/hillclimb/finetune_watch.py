@@ -4,7 +4,7 @@
     uv run python hillclimb/finetune_watch.py --watch-dir data/watch --install     # and put it in the watch app if it passes
     uv run python hillclimb/finetune_watch.py --watch-dir data/watch --dry-run     # only read the files and take ten steps
 
-It reads both exports, `kinetix-workout-*.csv` (Save Workout IMU) and `kinetix-imu-*.csv` (a recorded set). Rest between
+It reads both exports, `lift-workout-*.csv` (Save Workout IMU) and `lift-imu-*.csv` (a recorded set). Rest between
 sets, and sets that detection made up and you deleted, are labelled `null` in them and teach the model to stay quiet.
 
 What keeps the other lifts safe:
@@ -52,9 +52,9 @@ from gpu_lock import mps_training_lock
 from phased_curriculum import pieces_of
 from torch.nn import functional as F
 
-from kinetix_ml.datasets import CONTEXT, CSV_COLUMNS, HOP, MARGIN, SAMPLE_RATE, WINDOW, AugmentConfig, Recording, augment
-from kinetix_ml.labels import NULL_INDEX, NUM_CLASSES, REPO_ROOT, UNKNOWN_EXERCISE, WATCH_RESOURCES, index_of, write_labels
-from kinetix_ml.train import DEFAULT_CHECKPOINT, default_device, load_checkpoint, save_checkpoint
+from lift_ml.datasets import CONTEXT, CSV_COLUMNS, HOP, MARGIN, SAMPLE_RATE, WINDOW, AugmentConfig, Recording, augment
+from lift_ml.labels import NULL_INDEX, NUM_CLASSES, REPO_ROOT, UNKNOWN_EXERCISE, WATCH_RESOURCES, index_of, write_labels
+from lift_ml.train import DEFAULT_CHECKPOINT, default_device, load_checkpoint, save_checkpoint
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "candidates/watch"
@@ -433,7 +433,7 @@ def settle(base: torch.nn.Module, tuned: torch.nn.Module, memory: Windows, devic
 
 def export(checkpoint: Path, folder: Path) -> Path:
     """The Core ML package next to its checkpoint. The benchmark compares the two."""
-    from kinetix_ml.export_coreml import LABELS_NAME, MODEL_NAME, convert, describe_data, verify_interface
+    from lift_ml.export_coreml import LABELS_NAME, MODEL_NAME, convert, describe_data, verify_interface
 
     model, saved = load_checkpoint(checkpoint)
     package = folder / MODEL_NAME
@@ -486,7 +486,7 @@ def swift_tests(package: Path) -> tuple[bool, str]:
     """All OpenWatchIMU tests with this package in models/, in a copy, so the repo itself is not touched."""
     import eval_e2e
 
-    with tempfile.TemporaryDirectory(prefix="kinetix-install-") as folder:
+    with tempfile.TemporaryDirectory(prefix="lift-install-") as folder:
         core, resources = Path(folder) / "swift", Path(folder) / "models"
         shutil.copytree(REPO_ROOT / "swift", core, ignore=shutil.ignore_patterns(".build", ".swiftpm"))
         resources.mkdir(parents=True)
@@ -535,7 +535,7 @@ def run(args: argparse.Namespace) -> int:
     exports = read_exports(folder)
     print(exports.summary(), flush=True)
     if not exports.items:
-        raise SystemExit(f"No usable recordings in {folder}. AirDrop or copy the kinetix-*.csv files from the iPhone there.")
+        raise SystemExit(f"No usable recordings in {folder}. AirDrop or copy the lift-*.csv files from the iPhone there.")
     windows = watch_windows(exports.items)
     if not len(windows):
         raise SystemExit("No set and no stretch of rest is as long as one window of 2.6 s")
@@ -612,7 +612,7 @@ def install_from(folder: Path) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--watch-dir", type=Path, default=Path("data/watch"), help="folder of kinetix-*.csv exports")
+    parser.add_argument("--watch-dir", type=Path, default=Path("data/watch"), help="folder of lift-*.csv exports")
     parser.add_argument("--checkpoint", type=Path, default=DEFAULT_CHECKPOINT, help="the model to start from")
     parser.add_argument("--install", action="store_true", help="put the result in the watch app if it passes every check")
     parser.add_argument("--install-from", type=Path, metavar="FOLDER", help="check and install what an earlier run made")

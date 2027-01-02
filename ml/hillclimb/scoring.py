@@ -70,7 +70,7 @@ def _rates(rows: list[dict]) -> dict[str, Any]:
 
 
 def score_stream(manifest: list[dict], reports: list[dict]) -> dict[str, Any]:
-    """Scores what KinetixReplay wrote for one stream.
+    """Scores what LiftReplay wrote for one stream.
 
     An event is a false alarm when it stands for no set and less than half of it lies in sets or ignored time. One
     that lies mostly inside a set that already has an event is a fragment. Hours are those in which false alarms
@@ -228,7 +228,7 @@ def collect_parts(
     """The leaves of the composite, 0 to 1 each. None where a stream did not run.
 
     Left out are parts that this kind of run cannot have: MM-Fit when validating, few-shot accuracy with hardly any
-    sets behind it, and StrengthSense, whose terms rule it out (see kinetix_ml/real_datasets.py). Should permission
+    sets behind it, and StrengthSense, whose terms rule it out (see lift_ml/real_datasets.py). Should permission
     arrive, adding its stream is enough to count it.
 
     Args:

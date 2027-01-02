@@ -50,7 +50,7 @@ the full benchmark and keeps the best has picked that model with MM-Fit, which t
 - MM-Fit's bicep curls alternate between the arms and its labels count both, so each wrist is held to half of the
   label. `prepare_streams.py` has the evidence.
 - **StrengthSense is not here.** Its data use agreement allows non-commercial research in Europe only. See
-  `kinetix_ml/real_datasets.py`, which also lists the licence of what is used instead.
+  `lift_ml/real_datasets.py`, which also lists the licence of what is used instead.
 - `strict` is the same in both kinds of run, so it is not held out.
 
 Another tool can add a stream by writing `<prefix>.f32` and `<prefix>.json`. The top of `corpus.py` has the format.
@@ -62,7 +62,7 @@ uv run python hillclimb/finetune_watch.py --watch-dir data/watch             # l
 uv run python hillclimb/finetune_watch.py --watch-dir data/watch --install   # and put it in the watch app if it passes
 ```
 
-Copy the `kinetix-workout-*.csv` and `kinetix-imu-*.csv` files that the iPhone received into `ml/data/watch/` first. The
+Copy the `lift-workout-*.csv` and `lift-imu-*.csv` files that the iPhone received into `ml/data/watch/` first. The
 command starts from `checkpoints/encoder.pt`, replays windows of other people so that it forgets nothing, and compares
 old and new with `--val-only`. It installs only what passes that, the Core ML gates and all Swift tests, and it keeps the
 model it replaces. Its first run builds `replay/finetune.npz` from the training corpus, which takes about half an hour and
@@ -189,4 +189,4 @@ blind benchmark was not run. `train_phasef.py` has the whole story. What the nex
 | `phaseg_effort.py` | reps left as the watch guesses them, against the trainers' ratings |
 | `phased_dev.py` | compares candidates on repeats of the validation streams, which is less noisy than one run |
 | `finetune_watch.py` | personal fine-tuning on exports of the watch app |
-| `swift_replay/` | `KinetixReplay`, which links the live `Packages/SharedCore` |
+| `swift_replay/` | `LiftReplay`, which links the live `Packages/SharedCore` |

@@ -1,4 +1,4 @@
-# Kinetix ML
+# Lift ML
 
 Trains the exercise model that runs on the watch and exports it to Core ML. It takes 2.56 s of 50 Hz wrist
 motion and returns scores for 31 lifts plus "null", a 64-number movement embedding, and the probability that
@@ -12,9 +12,9 @@ the CSV files in `data/watch/`. Record in several sessions, because whole files 
 
 ```sh
 cd ml
-uv run python -m kinetix_ml.train --watch data/watch --recofit data/public/recofit
-uv run python -m kinetix_ml.evaluate --mmfit data/public/mmfit
-uv run python -m kinetix_ml.export_coreml
+uv run python -m lift_ml.train --watch data/watch --recofit data/public/recofit
+uv run python -m lift_ml.evaluate --mmfit data/public/mmfit
+uv run python -m lift_ml.export_coreml
 ```
 
 **This trains the small first network and not the one that ships.** The first command replaces
@@ -40,7 +40,7 @@ others. The export writes `ExerciseEncoder.mlpackage` and `class_labels.json` to
 | WISDM and RealDISP, see `real_datasets.py` | `data/public/wisdm/`, `data/public/realdisp/` | training, everyday motion and cardio |
 | [MM-Fit](https://mmfit.github.io), `mm-fit.zip`, no need to unpack | `data/public/mmfit/` | testing only |
 | BigThree100, 101 people with an Apple Watch under a barbell | `data/private_noncommercial/` | training on 62 people, **private use only** |
-| Kinetix Watch CSVs | `data/watch/` | training, once you have some |
+| Lift Watch CSVs | `data/watch/` | training, once you have some |
 
 **The bundled model (`models/ExerciseEncoder.mlpackage`) is commercially permissive (Phase E, `1.89 MB`, `95.50` blind).** It trains only on our MuJoCo Virtual Gym, RecoFit (CDLA-Permissive-2.0), WISDM (CC-BY-4.0), and RealDISP (CC-BY-4.0). BigThree100 is refused by default (`allow_noncommercial=False`) and is never included in the public weights.
 

@@ -12,11 +12,11 @@ import torch
 from scipy.spatial.transform import Rotation
 from torch.nn import functional as F
 
-from kinetix_ml.architectures import build_architecture
-from kinetix_ml.datasets import CONTEXT, WINDOW
-from kinetix_ml.labels import NULL_INDEX, UNKNOWN_EXERCISE, index_of
-from kinetix_ml.synthetic_bootstrap import SUPPORTED_LIFTS, simulate_recordings
-from kinetix_ml.train import load_checkpoint, save_checkpoint
+from lift_ml.architectures import build_architecture
+from lift_ml.datasets import CONTEXT, WINDOW
+from lift_ml.labels import NULL_INDEX, UNKNOWN_EXERCISE, index_of
+from lift_ml.synthetic_bootstrap import SUPPORTED_LIFTS, simulate_recordings
+from lift_ml.train import load_checkpoint, save_checkpoint
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "hillclimb"))
 import distill_champion as distill  # noqa: E402

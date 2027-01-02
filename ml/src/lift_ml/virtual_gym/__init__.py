@@ -8,7 +8,7 @@ Movements were set from anatomy and checked against RecoFit. MM-Fit is the blind
 mean gravity per lift was compared with this gym's once, on 2026-12-24, to rule out a flipped axis. A change made to
 the lateral raise after that comparison was taken back, so that no range here was chosen with MM-Fit in view.
 
-    uv run python -m kinetix_ml.virtual_gym            # fills data/virtual_gym
+    uv run python -m lift_ml.virtual_gym            # fills data/virtual_gym
 """
 
 from .dataset import (

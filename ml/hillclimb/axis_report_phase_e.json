@@ -15,7 +15,7 @@
   "bigthree100": {
    "used": false,
    "why": "Terms of use and codebook allow non-commercial use only. Not CC BY 4.0.",
-   "private_use": "Since 2026-12-27 a private, non-commercial model trains on it (kinetix_ml/bigthree100.py, Phase G). No model that did may be sold or shipped to customers.",
+   "private_use": "Since 2026-12-27 a private, non-commercial model trains on it (lift_ml/bigthree100.py, Phase G). No model that did may be sold or shipped to customers.",
    "url": "https://digital-media-lab.uni-bremen.de/BigThree100/",
    "archive": "https://digital-media-lab.uni-bremen.de/BigThree100/data/full-dataset.zip (26.6 GB)",
    "licence": "The BigThree100 dataset is free to use for non-commercial research and private purposes. Commercial use is not permitted without prior written permission.",

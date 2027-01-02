@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-LOCK_PATH = Path("/tmp/kinetix-mps-train.lock")
+LOCK_PATH = Path("/tmp/lift-mps-train.lock")
 
 
 @contextmanager

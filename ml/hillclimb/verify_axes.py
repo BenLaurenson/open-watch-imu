@@ -30,10 +30,10 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 
 from corpus import RATE, Item, activity, exists, labelled, read_items, write_stream
-from kinetix_ml import bigthree100
-from kinetix_ml.datasets import STANDARD_GRAVITY, split_gravity
-from kinetix_ml.labels import CLASS_LABELS, ML_ROOT, UNKNOWN_EXERCISE, index_of
-from kinetix_ml.real_datasets import (
+from lift_ml import bigthree100
+from lift_ml.datasets import STANDARD_GRAVITY, split_gravity
+from lift_ml.labels import CLASS_LABELS, ML_ROOT, UNKNOWN_EXERCISE, index_of
+from lift_ml.real_datasets import (
     LIFTING_AUDIT,
     Session,
     alignment,
@@ -445,7 +445,7 @@ def phase_g_report() -> dict:
     worn = crowns(everybody)
     result = {
         "mmfit": "not opened",
-        "terms": "Private, non-commercial use only. See kinetix_ml/bigthree100.py.",
+        "terms": "Private, non-commercial use only. See lift_ml/bigthree100.py.",
         "native_rate_hz": {"least": round(float(rates.min()), 2), "median": round(float(np.median(rates)), 2), "most": round(float(rates.max()), 2)},
         "summary": bigthree100.summary(everybody),
         "crown": worn,

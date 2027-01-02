@@ -12,7 +12,7 @@ public enum CommunityDataset {
     public static let modelVersion = "ExerciseEncoder-v1"
     public static let schemaVersion = 1
 
-    /// Companion accuracy-diff file suffix transferred alongside `kinetix-workout-<ts>.csv`.
+    /// Companion accuracy-diff file suffix transferred alongside `lift-workout-<ts>.csv`.
     public static let companionMetaExtension = "meta.json"
 
     public enum SetOutcome: String, Codable, Hashable, Sendable {

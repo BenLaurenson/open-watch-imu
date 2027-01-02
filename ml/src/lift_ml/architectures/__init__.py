@@ -1,4 +1,4 @@
-"""Pluggable model architectures for the Kinetix hillclimb.
+"""Pluggable model architectures for the Lift hillclimb.
 
 Every architecture registers itself via `@register_architecture("name")` and takes raw `[B, 9, 128]`
 canonical wrist-IMU tensors, returning `EncoderOutput(class_logits, embedding, active_prob)` from

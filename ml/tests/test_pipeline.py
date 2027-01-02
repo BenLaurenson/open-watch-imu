@@ -15,8 +15,8 @@ import torch
 from scipy.io import savemat
 from scipy.spatial.transform import Rotation
 
-from kinetix_ml import benchmark, export_coreml
-from kinetix_ml.datasets import (
+from lift_ml import benchmark, export_coreml
+from lift_ml.datasets import (
     CHANNELS,
     CONTEXT,
     CSV_COLUMNS,
@@ -43,7 +43,7 @@ from kinetix_ml.datasets import (
     split_gravity,
     tempo_warp,
 )
-from kinetix_ml.labels import (
+from lift_ml.labels import (
     CLASS_LABELS,
     NULL_INDEX,
     NUM_CLASSES,
@@ -52,9 +52,9 @@ from kinetix_ml.labels import (
     auto_detected_ids,
     index_of,
 )
-from kinetix_ml.metrics import predict, score
-from kinetix_ml.model import EMBEDDING_DIM, ExerciseEncoder
-from kinetix_ml.synthetic_bootstrap import (
+from lift_ml.metrics import predict, score
+from lift_ml.model import EMBEDDING_DIM, ExerciseEncoder
+from lift_ml.synthetic_bootstrap import (
     HOLDS,
     NULL_ACTIVITIES,
     SUPPORTED_LIFTS,
@@ -65,7 +65,7 @@ from kinetix_ml.synthetic_bootstrap import (
     simulate_set,
     simulate_supported_set,
 )
-from kinetix_ml.train import (
+from lift_ml.train import (
     CLASS_WEIGHT,
     DEFAULT_CHECKPOINT,
     Splits,
@@ -136,7 +136,7 @@ def test_splits_never_share_a_person(simulated: WindowSet) -> None:
     assert all(groups) and not (groups[0] & groups[1] or groups[0] & groups[2] or groups[1] & groups[2])
 
 
-# MARK: Kinetix Watch CSV
+# MARK: Lift Watch CSV
 
 
 def write_csv(path: Path, rows: list[tuple[float, str, str]], columns: tuple[str, ...] = CSV_COLUMNS) -> Path:
@@ -410,7 +410,7 @@ def test_short_training_run_learns(simulated: WindowSet) -> None:
 def shipped():
     import coremltools as ct
 
-    assert SHIPPED_MODEL.exists(), "run `uv run python -m kinetix_ml.export_coreml` first"
+    assert SHIPPED_MODEL.exists(), "run `uv run python -m lift_ml.export_coreml` first"
     return ct.models.MLModel(str(SHIPPED_MODEL))
 
 

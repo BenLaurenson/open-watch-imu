@@ -11,9 +11,9 @@ import numpy as np
 import pytest
 from scipy.ndimage import gaussian_filter1d
 
-from kinetix_ml import real_datasets as real
-from kinetix_ml.datasets import STANDARD_GRAVITY, WINDOW, build_windows
-from kinetix_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, UNKNOWN_EXERCISE, WATCH_RESOURCES
+from lift_ml import real_datasets as real
+from lift_ml.datasets import STANDARD_GRAVITY, WINDOW, build_windows
+from lift_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, UNKNOWN_EXERCISE, WATCH_RESOURCES
 
 sys.path.insert(0, str(ML_ROOT / "hillclimb"))
 

@@ -29,9 +29,9 @@ from phasee_curriculum import HANGS, _direction, _hanging_forearm, _near, effort
 from scipy.ndimage import gaussian_filter1d
 from scipy.spatial.transform import Rotation
 
-from kinetix_ml import synthetic_bootstrap as sim
-from kinetix_ml.datasets import Recording
-from kinetix_ml.labels import NULL_INDEX, index_of
+from lift_ml import synthetic_bootstrap as sim
+from lift_ml.datasets import Recording
+from lift_ml.labels import NULL_INDEX, index_of
 
 RATE = 50
 P = sim.Pose

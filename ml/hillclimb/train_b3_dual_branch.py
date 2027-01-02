@@ -32,8 +32,8 @@ from sklearn.metrics import f1_score, roc_auc_score
 from torch import Tensor
 from torch.nn import functional as F
 
-from kinetix_ml.architectures import build_architecture
-from kinetix_ml.datasets import (
+from lift_ml.architectures import build_architecture
+from lift_ml.datasets import (
     CONTEXT,
     MARGIN,
     RECOFIT_ROLL_DEG,
@@ -46,14 +46,14 @@ from kinetix_ml.datasets import (
     load_recofit,
     split_by_group,
 )
-from kinetix_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
-from kinetix_ml.train import default_device, load_checkpoint, save_checkpoint
+from lift_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
+from lift_ml.train import default_device, load_checkpoint, save_checkpoint
 
 ARCH = "dual_branch_tcn"
 SEED = 0  # Divides RecoFit and the simulator. Any other seed would put held-out people into training.
 LIFTERS = 300
 PUBLIC, GYM = ML_ROOT / "data/public", ML_ROOT / "data/virtual_gym"
-CACHE = Path("/tmp/kinetix-b3")
+CACHE = Path("/tmp/lift-b3")
 HOP = 6  # samples between the windows that can be drawn
 SOURCES = ("synthetic", "vgym", "recofit", "wisdm", "realdisp")
 # 740,000 weights, and a quarter quicker than the first round's defaults.
@@ -181,7 +181,7 @@ class Store:
 
 def simulate() -> tuple[list[Recording], dict[int, str]]:
     """The analytical simulator's lifters, as train.py makes them, and the holds among their recordings by id."""
-    from kinetix_ml.synthetic_bootstrap import HOLD_SPELLS, HOLDS, simulate_recordings
+    from lift_ml.synthetic_bootstrap import HOLD_SPELLS, HOLDS, simulate_recordings
 
     recordings = simulate_recordings(LIFTERS, SEED)
     names = [name for name in HOLDS for _ in range(HOLD_SPELLS)]  # the last ones of every lifter
@@ -202,7 +202,7 @@ def simulate_supported_extremes(count: int, seed: int) -> tuple[list[Recording],
     And strict sets that hardly bend the elbow. The size of the motion overlaps, so what is left to tell them apart
     is which way the forearm goes and whether it follows a rep. All of it is for training only.
     """
-    from kinetix_ml import synthetic_bootstrap as sim
+    from lift_ml import synthetic_bootstrap as sim
 
     recordings, names, holds = [], [], []
     slugs = list(sim.SUPPORTED_LIFTS)
@@ -247,8 +247,8 @@ def simulate_supported_extremes(count: int, seed: int) -> tuple[list[Recording],
 
 def load_split(split: str, recofit: list[list[Recording]], simulated: list[list[Recording]], held: dict[int, str]):
     """Every recording of one split, what it shows, and when a hold in it begins and ends."""
-    from kinetix_ml.real_datasets import load_all_extra_real
-    from kinetix_ml.virtual_gym import load_virtual_gym_recordings
+    from lift_ml.real_datasets import load_all_extra_real
+    from lift_ml.virtual_gym import load_virtual_gym_recordings
 
     if split not in ("train", "val"):
         raise ValueError("the test people stay unseen")
@@ -625,7 +625,7 @@ def false_alarms(checkpoint: Path, cache: Path) -> tuple[list[Recording], list[s
     trained_on = set(Store.load(cache / "train").group.tolist())
     recordings, names = [], []
     model, loaded = load_checkpoint(checkpoint)
-    with tempfile.TemporaryDirectory(prefix="kinetix-b3-") as folder:
+    with tempfile.TemporaryDirectory(prefix="lift-b3-") as folder:
         scratch = Path(folder)
         package, labels = eval_e2e.package_model("auto", model, loaded, scratch)
         compiled = eval_e2e.compile_model(package, scratch / "compiled")

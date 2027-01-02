@@ -1,4 +1,4 @@
-# Wave 2 Frozen Contract — MotionEngine, CoreML I/O, SyncLayer & LiveActivity
+# Wave 2 Frozen Contract: MotionEngine, CoreML I/O, SyncLayer & LiveActivity
 
 > Shared by Wave 2A (`MotionEngine`), Wave 2B (`SyncLayer` + `HealthKit` + `LiveActivity`), Wave 2C (`ml/` PyTorch → CoreML), and Waves 3–5 UI targets.
 
@@ -34,7 +34,7 @@ public struct IMUSample: Codable, Hashable, Sendable {
 
 ## 2. CoreML Model Contract (`ExerciseEncoder.mlpackage` + `class_labels.json`)
 
-* **Bundle Location:** `Apps/KinetixWatch/Resources/ExerciseEncoder.mlpackage` and `Apps/KinetixWatch/Resources/class_labels.json` (JSON array of strings: index `0` is `"null"`, indices `1...N-1` are exact `ExerciseInfo.id` slugs from `exercises.json`).
+* **Bundle Location:** `Apps/LiftWatch/Resources/ExerciseEncoder.mlpackage` and `Apps/LiftWatch/Resources/class_labels.json` (JSON array of strings: index `0` is `"null"`, indices `1...N-1` are exact `ExerciseInfo.id` slugs from `exercises.json`).
 * **Input:**
   * `"imu_window"`: `MLMultiArray` (`Float32`), shape `[1, 9, 128]` (128 samples @ 50 Hz = 2.56 s; channels ordered `[ax, ay, az, gx, gy, gz, grav_x, grav_y, grav_z]`).
 * **Outputs:**
@@ -83,7 +83,7 @@ public enum MotionDetectorState: Hashable, Sendable {
 #if canImport(ActivityKit) && os(iOS)
 import ActivityKit
 
-public struct KinetixWorkoutActivityAttributes: ActivityAttributes {
+public struct LiftWorkoutActivityAttributes: ActivityAttributes {
     public struct ContentState: Codable, Hashable, Sendable {
         public var phase: WatchWorkoutPhase
         public var exerciseName: String

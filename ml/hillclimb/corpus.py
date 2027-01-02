@@ -26,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
-from kinetix_ml.labels import CLASS_LABELS
+from lift_ml.labels import CLASS_LABELS
 
 RATE = 50.0
 CHANNELS = 9

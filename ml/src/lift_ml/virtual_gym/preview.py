@@ -1,6 +1,6 @@
 """Draws eight lifts next to what the watch recorded, so a person can judge whether they look real.
 
-uv run python -m kinetix_ml.virtual_gym.preview     # writes reports/virtual_gym_preview.png
+uv run python -m lift_ml.virtual_gym.preview     # writes reports/virtual_gym_preview.png
 """
 
 from __future__ import annotations

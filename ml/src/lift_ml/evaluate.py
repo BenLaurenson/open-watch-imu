@@ -1,6 +1,6 @@
 """Scores a checkpoint on people it never trained on.
 
-uv run python -m kinetix_ml.evaluate --mmfit data/public/mmfit
+uv run python -m lift_ml.evaluate --mmfit data/public/mmfit
 """
 
 from __future__ import annotations

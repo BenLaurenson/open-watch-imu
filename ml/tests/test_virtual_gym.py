@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 from scipy.spatial.transform import Rotation
 
-from kinetix_ml.datasets import (
+from lift_ml.datasets import (
     CHANNELS,
     SAMPLE_RATE,
     STANDARD_GRAVITY,
@@ -20,25 +20,25 @@ from kinetix_ml.datasets import (
     load_recofit,
     split_gravity,
 )
-from kinetix_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, index_of
-from kinetix_ml.synthetic_bootstrap import imu_from_motion
-from kinetix_ml.virtual_gym import dataset as dataset_module
-from kinetix_ml.virtual_gym import (
+from lift_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, index_of
+from lift_ml.synthetic_bootstrap import imu_from_motion
+from lift_ml.virtual_gym import dataset as dataset_module
+from lift_ml.virtual_gym import (
     export_virtual_gym_replay_streams,
     generate_virtual_gym_dataset,
     load_virtual_gym_recordings,
 )
-from kinetix_ml.virtual_gym import kinematics as K
-from kinetix_ml.virtual_gym.anthropometry import Lifter
-from kinetix_ml.virtual_gym.daily import ACTIVITIES
-from kinetix_ml.virtual_gym.episode import HOLDS, NULL_NAMES, STAYS_UPRIGHT, Recorded, plan_lift, plan_null, record
-from kinetix_ml.virtual_gym.lifts import LIFTS, SUPPORTED, draw_recipe, is_possible
-from kinetix_ml.virtual_gym.model import JOINTS
-from kinetix_ml.virtual_gym.physics import Plan, Unstable, _targets, run, tracking_error
-from kinetix_ml.virtual_gym.rig import Draw
-from kinetix_ml.virtual_gym.sensor import SensorErrors, core_motion
-from kinetix_ml.virtual_gym.stage import IDLE, Shape, Stage, pose
-from kinetix_ml.virtual_gym.tempo import Tempo, perform
+from lift_ml.virtual_gym import kinematics as K
+from lift_ml.virtual_gym.anthropometry import Lifter
+from lift_ml.virtual_gym.daily import ACTIVITIES
+from lift_ml.virtual_gym.episode import HOLDS, NULL_NAMES, STAYS_UPRIGHT, Recorded, plan_lift, plan_null, record
+from lift_ml.virtual_gym.lifts import LIFTS, SUPPORTED, draw_recipe, is_possible
+from lift_ml.virtual_gym.model import JOINTS
+from lift_ml.virtual_gym.physics import Plan, Unstable, _targets, run, tracking_error
+from lift_ml.virtual_gym.rig import Draw
+from lift_ml.virtual_gym.sensor import SensorErrors, core_motion
+from lift_ml.virtual_gym.stage import IDLE, Shape, Stage, pose
+from lift_ml.virtual_gym.tempo import Tempo, perform
 
 RECOFIT = ML_ROOT / "data/public/recofit/exercise_data.50.0000_singleonly.mat"
 PERFECT = SensorErrors.none()

@@ -29,8 +29,8 @@ from torch import Tensor
 from torch.nn import functional as F
 
 from gpu_lock import mps_training_lock
-from kinetix_ml.architectures import build_architecture
-from kinetix_ml.datasets import (
+from lift_ml.architectures import build_architecture
+from lift_ml.datasets import (
     CONTEXT,
     MARGIN,
     RECOFIT_ROLL_DEG,
@@ -44,9 +44,9 @@ from kinetix_ml.datasets import (
     rotation_matrices,
     tempo_warp,
 )
-from kinetix_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
-from kinetix_ml.model import parameter_count
-from kinetix_ml.train import CLASS_WEIGHT, default_device, load_checkpoint, save_checkpoint
+from lift_ml.labels import CLASS_LABELS, ML_ROOT, NULL_INDEX, NUM_CLASSES, UNKNOWN_EXERCISE, index_of
+from lift_ml.model import parameter_count
+from lift_ml.train import CLASS_WEIGHT, default_device, load_checkpoint, save_checkpoint
 
 ARCH = "conv_conformer"
 PUBLIC = ML_ROOT / "data/public"
@@ -162,9 +162,9 @@ def people_of(recordings: list[Recording], source: str) -> dict[str, set[str]]:
 
 
 def build_cache() -> None:
-    from kinetix_ml.real_datasets import load_all_extra_real
-    from kinetix_ml.synthetic_bootstrap import simulate_recordings
-    from kinetix_ml.virtual_gym import load_virtual_gym_recordings
+    from lift_ml.real_datasets import load_all_extra_real
+    from lift_ml.synthetic_bootstrap import simulate_recordings
+    from lift_ml.virtual_gym import load_virtual_gym_recordings
 
     CACHE.mkdir(parents=True, exist_ok=True)
     began = time.monotonic()
